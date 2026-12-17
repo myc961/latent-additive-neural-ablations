@@ -22,35 +22,35 @@
 
 ## ATE-Pearson 排名
 
-图列统一采用追加批第一个预定种子 51735、第 1 组 Stat3 的全部 2,000 个基因。每张图上方是原版，下方是该接法，两行各自带训练与验证曲线。表中为多次平均，图中为单次分数。
+点击方法名可查看该接法四组平均，并展开 12 个方向和 6 个种子。图列统一采用追加批第一个预定种子 51735、第 1 组 Stat3 的全部 2,000 个基因。每张图上方是原版，下方是该接法，两行各自带训练与验证曲线。表中为多次平均，图中为单次分数。
 
 | 主干接法 | 初始 3 | 追加 3 | 合并 6 ↑ | 合并对原版 | 上升种子 · 方向 | 样例 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Flat](methods/Flat.md) | 0.690352 | 0.693092 | 0.691722 | +0.015330 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Flat.png) |
-| [Permute](methods/Permute.md) | 0.690349 | 0.691245 | 0.690797 | +0.014405 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Permute.png) |
-| [Individual](methods/Individual.md) | 0.688809 | 0.691526 | 0.690167 | +0.013775 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Individual.png) |
-| [LeaveOne](methods/LeaveOne.md) | 0.688254 | 0.691158 | 0.689706 | +0.013314 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/LeaveOne.png) |
-| [Random](methods/Random.md) | 0.688019 | 0.690944 | 0.689481 | +0.013089 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Random.png) |
-| [Always](methods/Always.md) | 0.687818 | 0.690926 | 0.689372 | +0.012980 | 6/6 · 9/12 | [图与曲线](plots/confirm/main/Always.png) |
-| [Precision](methods/Precision.md) | 0.687454 | 0.691238 | 0.689346 | +0.012953 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Precision.png) |
-| [Support](methods/Support.md) | 0.687454 | 0.691238 | 0.689346 | +0.012953 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Support.png) |
-| [PathGate](methods/PathGate80.md) | 0.687346 | 0.690969 | 0.689158 | +0.012765 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/PathGate.png) |
-| [ByBatch](methods/ByBatch.md) | 0.686186 | 0.691290 | 0.688738 | +0.012345 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/ByBatch.png) |
-| [Decile](methods/Decile.md) | 0.687970 | 0.689435 | 0.688702 | +0.012310 | 6/6 · 11/12 | [图与曲线](plots/confirm/main/Decile.png) |
-| [Null0](methods/Null0.md) | 0.687800 | 0.689467 | 0.688634 | +0.012241 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Null0.png) |
-| [Half](methods/Half.md) | 0.688306 | 0.688784 | 0.688545 | +0.012152 | 5/6 · 10/12 | [图与曲线](plots/confirm/main/Half.png) |
-| [NullFlip](methods/NullFlip.md) | 0.684657 | 0.689278 | 0.686967 | +0.010575 | 6/6 · 9/12 | [图与曲线](plots/confirm/main/NullFlip.png) |
-| [NullFix](methods/NullFix.md) | 0.684661 | 0.688869 | 0.686765 | +0.010372 | 5/6 · 10/12 | [图与曲线](plots/confirm/main/NullFix.png) |
-| [NullPath](methods/NullPath.md) | 0.673187 | 0.683408 | 0.678297 | +0.001905 | 3/6 · 7/12 | [图与曲线](plots/confirm/main/NullPath.png) |
-| [Flip](methods/Flip.md) | 0.660036 | 0.672121 | 0.666079 | −0.010314 | 0/6 · 2/12 | [图与曲线](plots/confirm/main/Flip.png) |
-| [Swap](methods/Swap.md) | 0.657611 | 0.672009 | 0.664810 | −0.011583 | 0/6 · 2/12 | [图与曲线](plots/confirm/main/Swap.png) |
-| [Tie](methods/Tie.md) | 0.657287 | 0.669568 | 0.663427 | −0.012965 | 0/6 · 1/12 | [图与曲线](plots/confirm/main/Tie.png) |
+| [Flat](methods/Flat.md#joint-result) | 0.690352 | 0.693092 | 0.691722 | +0.015330 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Flat.png) |
+| [Permute](methods/Permute.md#joint-result) | 0.690349 | 0.691245 | 0.690797 | +0.014405 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Permute.png) |
+| [Individual](methods/Individual.md#joint-result) | 0.688809 | 0.691526 | 0.690167 | +0.013775 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Individual.png) |
+| [LeaveOne](methods/LeaveOne.md#joint-result) | 0.688254 | 0.691158 | 0.689706 | +0.013314 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/LeaveOne.png) |
+| [Random](methods/Random.md#joint-result) | 0.688019 | 0.690944 | 0.689481 | +0.013089 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Random.png) |
+| [Always](methods/Always.md#joint-result) | 0.687818 | 0.690926 | 0.689372 | +0.012980 | 6/6 · 9/12 | [图与曲线](plots/confirm/main/Always.png) |
+| [Precision](methods/Precision.md#joint-result) | 0.687454 | 0.691238 | 0.689346 | +0.012953 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Precision.png) |
+| [Support](methods/Support.md#joint-result) | 0.687454 | 0.691238 | 0.689346 | +0.012953 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Support.png) |
+| [PathGate](methods/PathGate80.md#joint-result) | 0.687346 | 0.690969 | 0.689158 | +0.012765 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/PathGate.png) |
+| [ByBatch](methods/ByBatch.md#joint-result) | 0.686186 | 0.691290 | 0.688738 | +0.012345 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/ByBatch.png) |
+| [Decile](methods/Decile.md#joint-result) | 0.687970 | 0.689435 | 0.688702 | +0.012310 | 6/6 · 11/12 | [图与曲线](plots/confirm/main/Decile.png) |
+| [Null0](methods/Null0.md#joint-result) | 0.687800 | 0.689467 | 0.688634 | +0.012241 | 6/6 · 10/12 | [图与曲线](plots/confirm/main/Null0.png) |
+| [Half](methods/Half.md#joint-result) | 0.688306 | 0.688784 | 0.688545 | +0.012152 | 5/6 · 10/12 | [图与曲线](plots/confirm/main/Half.png) |
+| [NullFlip](methods/NullFlip.md#joint-result) | 0.684657 | 0.689278 | 0.686967 | +0.010575 | 6/6 · 9/12 | [图与曲线](plots/confirm/main/NullFlip.png) |
+| [NullFix](methods/NullFix.md#joint-result) | 0.684661 | 0.688869 | 0.686765 | +0.010372 | 5/6 · 10/12 | [图与曲线](plots/confirm/main/NullFix.png) |
+| [NullPath](methods/NullPath.md#joint-result) | 0.673187 | 0.683408 | 0.678297 | +0.001905 | 3/6 · 7/12 | [图与曲线](plots/confirm/main/NullPath.png) |
+| [Flip](methods/Flip.md#joint-result) | 0.660036 | 0.672121 | 0.666079 | −0.010314 | 0/6 · 2/12 | [图与曲线](plots/confirm/main/Flip.png) |
+| [Swap](methods/Swap.md#joint-result) | 0.657611 | 0.672009 | 0.664810 | −0.011583 | 0/6 · 2/12 | [图与曲线](plots/confirm/main/Swap.png) |
+| [Tie](methods/Tie.md#joint-result) | 0.657287 | 0.669568 | 0.663427 | −0.012965 | 0/6 · 1/12 | [图与曲线](plots/confirm/main/Tie.png) |
 | [等权门控对照](design.md#gate) | 0.686437 | 0.691240 | 0.688839 | +0.012446 | 6/6 · 9/12 | [图与曲线](plots/confirm/main/EqualGate.png) |
 | **原版** | 0.670159 | 0.682626 | 0.676393 | 参照 |  |  |
 
 ![相对配对原版的两批种子增量](plots/seed-check.png)
 
-[矢量图](plots/seed-check.pdf) · [合并未取整表](data/confirm/combined.csv) · [追加批未取整表](data/confirm/summary.csv) · [按组、方向、目标与种子分解](data/confirm/combined-blocks.csv)
+[矢量图](plots/seed-check.pdf) · [按三靶组与方向](data/confirm/per-group.csv) · [合并未取整表](data/confirm/combined.csv) · [追加批未取整表](data/confirm/summary.csv) · [按组、方向、目标与种子分解](data/confirm/combined-blocks.csv)
 
 <a id="mechanism"></a>
 
@@ -78,25 +78,25 @@ Null0 使用相同大小的投影，分支不读取可见组合参照。Permute 
 
 | 接法 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 r ↑ | Top20 R² ↑ | MAE ↓ | 配对差的种子标准差 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Flat](methods/Flat.md) | 0.691722 | 0.318588 | 0.917076 | 0.722544 | 0.034247 | 0.005875 |
-| [Permute](methods/Permute.md) | 0.690797 | 0.320688 | 0.917344 | 0.727539 | 0.034215 | 0.006638 |
-| [Individual](methods/Individual.md) | 0.690167 | 0.316590 | 0.916261 | 0.727317 | 0.034271 | 0.005600 |
-| [LeaveOne](methods/LeaveOne.md) | 0.689706 | 0.314098 | 0.916446 | 0.724709 | 0.034377 | 0.005598 |
-| [Random](methods/Random.md) | 0.689481 | 0.307108 | 0.915535 | 0.723408 | 0.034489 | 0.005976 |
-| [Always](methods/Always.md) | 0.689372 | 0.315034 | 0.914594 | 0.720447 | 0.034358 | 0.005477 |
-| [Precision](methods/Precision.md) | 0.689346 | 0.313468 | 0.914355 | 0.722890 | 0.034390 | 0.005537 |
-| [Support](methods/Support.md) | 0.689346 | 0.313467 | 0.914355 | 0.722890 | 0.034390 | 0.005537 |
-| [PathGate](methods/PathGate80.md) | 0.689158 | 0.304204 | 0.916233 | 0.727197 | 0.034563 | 0.005859 |
-| [ByBatch](methods/ByBatch.md) | 0.688738 | 0.296205 | 0.916580 | 0.722606 | 0.034792 | 0.004432 |
-| [Decile](methods/Decile.md) | 0.688702 | 0.302669 | 0.914755 | 0.718177 | 0.034600 | 0.006076 |
-| [Null0](methods/Null0.md) | 0.688634 | 0.306690 | 0.916940 | 0.726190 | 0.034564 | 0.006678 |
-| [Half](methods/Half.md) | 0.688545 | 0.283118 | 0.915808 | 0.726773 | 0.035041 | 0.008232 |
-| [NullFlip](methods/NullFlip.md) | 0.686967 | 0.291446 | 0.916638 | 0.723319 | 0.034896 | 0.005783 |
-| [NullFix](methods/NullFix.md) | 0.686765 | 0.292471 | 0.915887 | 0.720369 | 0.034867 | 0.006025 |
-| [NullPath](methods/NullPath.md) | 0.678297 | 0.218252 | 0.917324 | 0.737820 | 0.036651 | 0.006915 |
-| [Flip](methods/Flip.md) | 0.666079 | 0.104230 | 0.917537 | 0.724460 | 0.039099 | 0.005521 |
-| [Swap](methods/Swap.md) | 0.664810 | 0.090166 | 0.916437 | 0.724620 | 0.039446 | 0.006118 |
-| [Tie](methods/Tie.md) | 0.663427 | 0.079954 | 0.915817 | 0.720194 | 0.039639 | 0.005425 |
+| [Flat](methods/Flat.md#joint-result) | 0.691722 | 0.318588 | 0.917076 | 0.722544 | 0.034247 | 0.005875 |
+| [Permute](methods/Permute.md#joint-result) | 0.690797 | 0.320688 | 0.917344 | 0.727539 | 0.034215 | 0.006638 |
+| [Individual](methods/Individual.md#joint-result) | 0.690167 | 0.316590 | 0.916261 | 0.727317 | 0.034271 | 0.005600 |
+| [LeaveOne](methods/LeaveOne.md#joint-result) | 0.689706 | 0.314098 | 0.916446 | 0.724709 | 0.034377 | 0.005598 |
+| [Random](methods/Random.md#joint-result) | 0.689481 | 0.307108 | 0.915535 | 0.723408 | 0.034489 | 0.005976 |
+| [Always](methods/Always.md#joint-result) | 0.689372 | 0.315034 | 0.914594 | 0.720447 | 0.034358 | 0.005477 |
+| [Precision](methods/Precision.md#joint-result) | 0.689346 | 0.313468 | 0.914355 | 0.722890 | 0.034390 | 0.005537 |
+| [Support](methods/Support.md#joint-result) | 0.689346 | 0.313467 | 0.914355 | 0.722890 | 0.034390 | 0.005537 |
+| [PathGate](methods/PathGate80.md#joint-result) | 0.689158 | 0.304204 | 0.916233 | 0.727197 | 0.034563 | 0.005859 |
+| [ByBatch](methods/ByBatch.md#joint-result) | 0.688738 | 0.296205 | 0.916580 | 0.722606 | 0.034792 | 0.004432 |
+| [Decile](methods/Decile.md#joint-result) | 0.688702 | 0.302669 | 0.914755 | 0.718177 | 0.034600 | 0.006076 |
+| [Null0](methods/Null0.md#joint-result) | 0.688634 | 0.306690 | 0.916940 | 0.726190 | 0.034564 | 0.006678 |
+| [Half](methods/Half.md#joint-result) | 0.688545 | 0.283118 | 0.915808 | 0.726773 | 0.035041 | 0.008232 |
+| [NullFlip](methods/NullFlip.md#joint-result) | 0.686967 | 0.291446 | 0.916638 | 0.723319 | 0.034896 | 0.005783 |
+| [NullFix](methods/NullFix.md#joint-result) | 0.686765 | 0.292471 | 0.915887 | 0.720369 | 0.034867 | 0.006025 |
+| [NullPath](methods/NullPath.md#joint-result) | 0.678297 | 0.218252 | 0.917324 | 0.737820 | 0.036651 | 0.006915 |
+| [Flip](methods/Flip.md#joint-result) | 0.666079 | 0.104230 | 0.917537 | 0.724460 | 0.039099 | 0.005521 |
+| [Swap](methods/Swap.md#joint-result) | 0.664810 | 0.090166 | 0.916437 | 0.724620 | 0.039446 | 0.006118 |
+| [Tie](methods/Tie.md#joint-result) | 0.663427 | 0.079954 | 0.915817 | 0.720194 | 0.039639 | 0.005425 |
 | [等权门控对照](design.md#gate) | 0.688839 | 0.303686 | 0.914936 | 0.722873 | 0.034582 | 0.005119 |
 | **原版** | 0.676393 | 0.167448 | 0.916502 | 0.719190 | 0.037680 |  |
 

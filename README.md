@@ -6,7 +6,7 @@
 
 ## 20 项主干改造 · GSE90063 零测 · ATE-Pearson
 
-**从第一轮一起训练**　[Flat](inside/methods/Flat.md) 在初始三种子下相对原版变化 +0.020193，追加三种子下变化 +0.010466。合并六种子后，原版 **0.676393**，Flat **0.691722**（+0.015330），6/6 个种子和 10/12 个方向上升。按合并均分，最高项为 Flat（0.691722）。[19 种接法与等权门控、原版](inside/follow.md#score) · [五项指标](inside/follow.md#all)
+**从第一轮一起训练**　[Flat](inside/methods/Flat.md#joint-result) 在初始三种子下相对原版变化 +0.020193，追加三种子下变化 +0.010466。合并六种子后，原版 **0.676393**，Flat **0.691722**（+0.015330），6/6 个种子和 10/12 个方向上升。按合并均分，最高项为 Flat（0.691722）。[19 种接法与等权门控、原版](inside/follow.md#score) · [五项指标](inside/follow.md#all)
 
 **分支提供了什么**　Flat 与同参数量的 Null0 相差 +0.003089，与基因权重错位对照 Permute 相差 +0.00092496。Null0 同时去掉参照并把自身特征系数固定为 1。总增量还包含联合训练改变原版参数的影响。[同一权重关闭分支及门控消融](inside/follow.md#mechanism) · [分组权重与参照的实际差异](inside/strengths.md)
 
@@ -14,7 +14,7 @@
 
 **继续使用对应的旧损失时，18 项中有 17 项在加模块后均值上涨。** [ByBatch](inside/methods/ByBatch.md) 总分最高，模块增量 +0.000786。[Always](inside/methods/Always.md) 增量最大，为 +0.001101。固定在旧对照选出的步数时，Always 增量为 +0.000248。[查看选点带来的差异](inside/steps.md)
 
-**门控对照**　[PathGate](inside/methods/PathGate80.md) 在联合训练时相对原版提高 +0.012765，相对固定等权只高 +0.000319。减量 A 与 B 的门控和等权顺序相反。[对照实验](inside/volume.md) · [Flat 分种子结果](inside/follow.md#seeds)
+**门控对照**　[PathGate](inside/methods/PathGate80.md#joint-result) 在联合训练时相对原版提高 +0.012765，相对固定等权只高 +0.000319。减量 A 与 B 的门控和等权顺序相反。[对照实验](inside/volume.md) · [Flat 分种子结果](inside/follow.md#seeds)
 
 ### 从已训练权重继续微调
 

@@ -157,6 +157,7 @@ python inside/code/trend.py --input inside/data --out reproduced/tables/trend.cs
 
 ~~~bash
 python inside/code/verify_follow.py
+python inside/code/joint_groups.py --input inside/data --out reproduced/per-group.csv
 python inside/code/plot_repeat.py --input inside/data --out reproduced --sections confirm thinfirst thinpath
 python inside/code/plot_follow.py --input inside/data --out reproduced
 python inside/code/direction_review.py --input inside/data --out reproduced --blocks thinfirst thinpath

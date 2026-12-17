@@ -131,6 +131,8 @@ def check(folds):
         print('Run-level paired changes',len(raw),len(tab),'coverage rows')
     from inspect_scales import verified_scales,from_cases
     if 'confirm'in catalog:
+        from joint_groups import summarize
+        compare(DATA/'confirm','per-group.csv',summarize(DATA))
         from inspect_scales import per_seed
         compare(DATA/'confirm','per-seed.csv',per_seed(DATA))
     strengths=verified_scales(DATA)
