@@ -1,5 +1,7 @@
 # 已完成设置 · 四项指标
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [返回合并总表](../README.md#ranking) · [改动位置说明](../methods/latent-additive.md#changes) · [方法与论文](../methods/README.md) · [每次拟合](../data/runs.csv.gz) · [主干模块判定](../methods/module-audit.md)
 
 每行按 GSE90063 常规零测 ATE-Pearson 排序。末尾另列验证规则、不同输出和共用训练记录。空白表示未完成或没有这项实验。横向滚动查看所有列。完整实验设置及 MAE 在[汇总数据](../data/summary.csv)。

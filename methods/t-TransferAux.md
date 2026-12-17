@@ -1,5 +1,7 @@
 # TransferAux · 只学组合的辅助网络
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#gate)　**否·输出融合**　保留原版预测均值，另用辅助网络给出靶点间差异。两路编码器和解码器均保留原结构。

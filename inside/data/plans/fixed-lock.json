@@ -1,0 +1,10 @@
+{
+  "cases": "bf66619d4f5906aa8f3187d6ea2cae2d9197834c1bc475692e56104f9d3f3642",
+  "files": {
+    "checks/fixed-plan.csv": "0979fe8e76337bd28b9cb7c9c00ba3043ac815f0d492bb52752176d963ea5e77",
+    "design/FIXED_STEP.md": "6e596715fd8c352d42952ad56b161c39087b37963b33c0eea0dbcbc1c896e151",
+    "src/fixed_step.py": "ab7f68cfa26481dbf723cbe802fdfa11ab4a6502b8952e087b93b8e41871c4a2"
+  },
+  "parent": "ed7d8706a02c15cd8b445edee81c701dbc020f60657968c72de3fb893e1f8bf5",
+  "time": "2026-12-17T23:36:31+08:00"
+}

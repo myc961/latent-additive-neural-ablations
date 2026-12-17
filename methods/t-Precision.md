@@ -1,5 +1,7 @@
 # Precision · 按精度融合搭档
 
+> 这是改造前的历史记录。对应的新主干模块见 [Precision](../inside/methods/Precision.md)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　改动训练目标或约束，预测时仍走原来的两路编码、相加与解码。

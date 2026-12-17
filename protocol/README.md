@@ -1,5 +1,7 @@
 # 评估口径和训练范围
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [四项指标](../results/metrics.md) · [组内减量](../results/sensitivity.md) · [训练和复算](../training/README.md)
 
 ## 预测什么

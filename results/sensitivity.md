@@ -1,5 +1,7 @@
 # 组内训练细胞减量
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并表](../README.md#ranking) · [改动位置说明](../methods/latent-additive.md#changes) · [四项指标](metrics.md) · [所有分数](../data/summary.csv) · [主干模块判定](../methods/module-audit.md)
 
 减量改变训练细胞数，测试仍使用各自原先的划分。每个条件的不同细胞数与重复使用的训练位置分开。这里只在各场景内减去对应原版。

@@ -1,5 +1,7 @@
 # LatentAdditive 的两路输入与单靶预测
 
+> 本页保存原版结构与早期分类。[查看新增分支接入位置及开关核验](../inside/design.md)。
+
 [首页总表](../README.md#ranking) · [组内原版](t-Base.md) · [本地实现摘录](../training/source/README.md) · [论文页面](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)
 
 ![作者海报中的 Latent Additive。上路编码对照表达和协变量，下路编码扰动标签，潜在特征相加后解码。](../gallery/latent-additive-author-panel.png)

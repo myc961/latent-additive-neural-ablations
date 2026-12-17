@@ -1,5 +1,7 @@
 # G400-NoTeacher · 去除辅助预测
 
+> 这是改造前的历史记录。对应的新主干模块见 [PathGate400](../inside/methods/PathGate400.md)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#gate)　**否·独立预测**　门控只用四种观测候选，不使用原版或辅助网络的预测。与原版的分差只能用于比较两种方法。

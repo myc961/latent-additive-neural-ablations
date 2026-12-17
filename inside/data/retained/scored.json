@@ -1,0 +1,33 @@
+{
+  "direct_max_abs": {
+    "ate_pearson": 5.076588061037057e-08,
+    "ate_r2": 4.104381230440879e-07,
+    "mae": 7.352097146362535e-09,
+    "offset": 3.4034927966219986e-07,
+    "top20_pearson": 7.391732881334434e-08,
+    "top20_r2": 2.0969011038651786e-07
+  },
+  "files": {
+    "cases.csv.gz": "10c6aaf518614ae2917d51b586d147095b0a6bbeee9375d76978c8eed8c3775a",
+    "direct.csv.gz": "37e26c2c05159cd0bc0cf369c79755c7eeaabe2b3e1f3234d24e79d3e16f9200",
+    "traces.csv.gz": "e80c44347cf8b59b931934e41941719a1f7238d4ba0311679f8c0835983617e4",
+    "vectors/zero__panel1__GSE90063_Nfkb1.npz": "3a895c9b1210c3c131fee42bcee814d582d8ad5d94690313e0cb9157fe589de8",
+    "vectors/zero__panel1__GSE90063_Stat1.npz": "c358e76f618a034fb8858a30b797978e35774c9f5b607e80d44a5274b6b71b7f",
+    "vectors/zero__panel1__GSE90063_Stat3.npz": "3f28c7bbbd032e6836a03f97707198a53a125c7be58e13f1e3f09e747f58102d",
+    "vectors/zero__panel2__GSE90063_Nfkb1.npz": "31c2afe581963aca5f286d09c87fafe874db3829db7c9d6f4e8565430f4f64a0",
+    "vectors/zero__panel2__GSE90063_Rel.npz": "82ab4526c4751bc5729b57dc20aa9dde0cce962e615b7a123ec295f687fda16b",
+    "vectors/zero__panel2__GSE90063_Stat1.npz": "2bacfde341a7a8467c14dba2eac8b3c7ab1f42eeb57d1a8938bae813545f225d",
+    "vectors/zero__panel3__GSE90063_Nfkb1.npz": "b53d98025a11f9f1ee15b20fed6fce8b0afff848b8d6d24f58de587c49f5a098",
+    "vectors/zero__panel3__GSE90063_Spi1.npz": "36767b160931169857f13a1909dea0d2b7fb1f6577866300762b90392e48f2e0",
+    "vectors/zero__panel3__GSE90063_Stat1.npz": "efbcf9e8c743f19cb1a7b279ace7e4ff49e9bfc3f53edfc2199275d84da96343",
+    "vectors/zero__panel4__GSE90063_Maff.npz": "a0d04d92295621d9b7c292a6b9cd7be16941234795caec3db3fb47ede5bcbd5d",
+    "vectors/zero__panel4__GSE90063_Nfkb1.npz": "7dd6b7f605a8fe61f725aa55a3e297205ec7f9d04defee97ae1b05a532b89ed1",
+    "vectors/zero__panel4__GSE90063_Stat1.npz": "f1a324cb82f533e182e898b5a58d5e0d226a8d054123efd425040a8ece1af3c1"
+  },
+  "freeze": "39ad20b987837b18ed7cec9699ac19605eab81b2ab47f86aca26254cc85fc193",
+  "n_steps": 63360,
+  "n_trajectories": 1584,
+  "n_views": 7920,
+  "old_checked": 1584,
+  "score_code": "d6aab7b3a2306ae61ca00a74d6cabd28fc7a7ee2c140949f67494c6bae3e5096"
+}

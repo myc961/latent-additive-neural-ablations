@@ -1,5 +1,7 @@
 # 哪些配置改了 LatentAdditive 的主干？
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [首页评分](../README.md#ranking) · [全部配置](README.md) · [模型流程](latent-additive.md#changes) · [分数与曲线](../gallery/README.md) · [历史代码](../training/source/README.md#positions)
 
 **首页 97 行中，只有 Depth 和 Guide 把真实标签接进了主干。** 两者共用一种新增的线性投影设计。预测时只有 Depth 仍使用真实附加标签。另有两行使用打乱的输入做对照。现有评分中没有改写两个编码器或解码器内部层的配置。

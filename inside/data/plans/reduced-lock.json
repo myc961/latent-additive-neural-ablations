@@ -1,0 +1,22 @@
+{
+  "archive": {
+    "comb_back": "0d4cacfe2e4d7c375f6d12f11ea382afdf0bc86d8ad8fd914f31a076779b6950",
+    "combs": "6d04e261f8da2cdb96514e9b941dc755b81120d9820147082bef8d33a6063f45",
+    "edges/back": "53c97799aac6e14d2a183ae84c46aa3b583ff0220bfaa8fee047977047ae07c3",
+    "edges/head": "06aec3691387790fd2ea081f425f446fa349eba6f4c2d1e781c1904a3f24a5c3",
+    "gene_blocks/back": "9108cc8f2e3fb0dd6f6783e2a19223982d1ac53f7517f6b33c7a21b161987f71",
+    "gene_blocks/head": "0e6607cfbb3144f94f5063c12f8b13ec14f637b24d855f38bd8f2293850630f0",
+    "support/back": "a4730a39b5c0f239d55453eacad01062278f05b18139e18bc3cd5e728211f4df",
+    "support/head": "5c79638358eba6d892617c8e2834640bc9b54b93272fd9d92718cd242c19fc59"
+  },
+  "files": {
+    "checks/reduced-aliases.csv": "d3058417a27207c2e79a5cedcc451cffdf14f609dac7507c72afc43dae61ebae",
+    "checks/reduced-design.csv": "9b28cc47f0dceaf99bc4e8ceeb465a5f51af6ddf10f473f2bbc7ea43fe5f4aef",
+    "checks/reduced-starts.csv": "9c528e3e027a43e75e2d4ec7d3c705d392f5e218f30786cb3e18f55c420da48c",
+    "checks/subsets.csv": "73fd6dce6b08d9e04e127f8a77d8ad9fe55d7921a896b6a211a6c2a552c253f0",
+    "design/REDUCED.md": "3a8a006398fa1a70619108809b38651f34686227d876d07558c70422c952d6f5",
+    "src/reduced.py": "5575992bc19afde649c32e10a6311790cc0af49b6965fb0bd3a5ea4e9fd648b5"
+  },
+  "original_lock": "ca17ad3993893b495d81f442ec6d66bbc65c64fa67497f0d9e69d9909c499a29",
+  "time": "2026-12-17T23:14:27+08:00"
+}

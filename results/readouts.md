@@ -1,5 +1,7 @@
 # 共同训练记录与额外读出
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [首页](../README.md#ranking) · [改动位置说明](../methods/latent-additive.md#changes) · [全部曲线](../gallery/README.md) · [主干模块判定](../methods/module-audit.md)
 
 UV-Off、Sign-Off 与 Off 共用普通微调的输出。G80V 和 G400V 从验证集取得融合比例，H 固定等权，不带字母的是门控单独读出。三个读出使用同一组门控参数。Off 与 Null0 的选轮诊断也共用各自的训练步骤。以下不在首页重复排位。

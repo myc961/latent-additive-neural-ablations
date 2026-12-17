@@ -1,0 +1,5 @@
+data/plans/*.md -text !eol whitespace=cr-at-eol
+code/features.py -text !eol whitespace=cr-at-eol
+code/inside.py -text !eol whitespace=cr-at-eol
+code/manual.py -text !eol whitespace=cr-at-eol
+code/cellwise.py -text !eol whitespace=cr-at-eol

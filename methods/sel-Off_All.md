@@ -1,5 +1,7 @@
 # Off_All · 验证规则
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#scope)　**否·只选轮次**　从已有的训练轨迹选择权重，不增加前向计算分支。

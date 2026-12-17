@@ -1,5 +1,7 @@
 # Guide · 引导编号
 
+> 既有的 LatentAdditive 内部改动。与[三种子原版](../README.md#labels)配对。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#projection)　**是·仅训练**　将引导编号特征投影到 32 维。验证和预测把输入置零，影响只能通过训练后的权重传递。

@@ -1,5 +1,7 @@
 # ProjectBoth · 梯度投影 · 双靶与三靶
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　调整反向传播的梯度，预测时仍走原来的两路编码、相加与解码。

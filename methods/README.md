@@ -1,5 +1,7 @@
 # 论文来源与实际改动
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [首页](../README.md#ranking) · [评价口径](../protocol/README.md) · [训练实现](../training/README.md) · [主干模块判定](module-audit.md)
 
 [查看原版架构图、两路输入和模块接入点](latent-additive.md)

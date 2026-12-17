@@ -1,0 +1,6 @@
+{
+  "lock": "4083abcd64db9fb4b411b81b28378d1426f552d44d32e576c0c21a09566e3aeb",
+  "reason": "avoid order cache / stream identifier collision",
+  "runner": "c23b531045f30dccbda5f9f805a3e74695a2ccf1c93c47ad16384a6450d2a61f",
+  "time": "2026-12-17T23:32:26+08:00"
+}

@@ -1,5 +1,7 @@
 # UV-Off · 普通微调
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　沿用原网络和重建目标继续更新参数。

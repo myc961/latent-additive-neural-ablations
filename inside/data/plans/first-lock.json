@@ -1,0 +1,22 @@
+{
+  "cuda": "12.8",
+  "files": {
+    "checks/first-plan.csv": "593cdf1e68e00644d52f1d646386a53d17cdf131cd282fe348ed425aff36fc06",
+    "checks/first-starts.csv": "995edfbec3bb69051fdcafc09f13c50d4dfeb3aecd9bb9494e6c3fd0f6f81c76",
+    "design/FIRST_EPOCH.md": "4dad588a6296ed94db7ab664eb90b16a2431adcf4697ab9bbfe87d17c6c19d81",
+    "design/STREAM_CHECK.md": "be86793debd6fa41a7ed949f29e098202d1212e61258136ff61b21587cbe7453",
+    "src/cellwise.py": "37ec3d50f7c51fd39511051ea810bf8b181f954a630665b6f8651088c0d9d482",
+    "src/first.py": "60a5ea1df5cec54c62e14b70180031ae69007bc248e4054f02ca28893be788ad"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "n_runs": 639,
+  "parent": "ca17ad3993893b495d81f442ec6d66bbc65c64fa67497f0d9e69d9909c499a29",
+  "seeds": [
+    42,
+    314,
+    2718
+  ],
+  "source": "8600d53ef2b54696be512caf2b49686cc16509d0c924688a6d17afdf4586751d",
+  "time": "2026-12-17T23:30:36+08:00",
+  "torch": "2.8.0+cu128"
+}

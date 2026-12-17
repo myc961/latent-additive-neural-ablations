@@ -1,0 +1,12 @@
+{
+  "files": {
+    "checks/fixed-frozen.json": "145b488716435686a51d753b3f65ba7220d7a9f08c56a26fbef609c7e677153c",
+    "checks/frozen.json": "ed7d8706a02c15cd8b445edee81c701dbc020f60657968c72de3fb893e1f8bf5",
+    "checks/retained-plan.csv": "80c66f7ef033ddf31a8bb626cd20193bc7605f1f122b7a1becdba305c8d72967",
+    "design/RETAINED.md": "00dc76d695df6faaf6447bbcd32c6a2079dc2af34b4cbbee0eae221e1ed0d1d8",
+    "src/manual.py": "f20e20f1ec1420554e1b23f8c30c4bb119538c61e93cab9cbebba231756b5bfe",
+    "src/retain.py": "bfe2f3b801cced3d293266f82927434851d19493aeadedcdcbe30e7bf3bc2c1d"
+  },
+  "parent": "7905d73b6cda69d272ad6f9c39b0b2c52c422fb1d3cae981bf1153c7981290d0",
+  "time": "2026-12-17T23:43:58+08:00"
+}

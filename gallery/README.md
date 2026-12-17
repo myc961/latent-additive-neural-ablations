@@ -1,5 +1,7 @@
 # 实测效应、预测效应与损失
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [首页](../README.md#ranking) · [数值与设置](../results/metrics.md) · [复画说明](../training/README.md) · [改动位置说明](../methods/latent-additive.md#changes) · [主干模块判定](../methods/module-audit.md)
 
 固定示例为 GSE90063 零测第 1 组 Stat3、种子 42。每图左侧 2,000 个评估基因，虚线为预测等于实测，颜色表示每格的基因数。右上为训练和验证值，右下单独放大验证，标记选中轮次。图底是本次拟合的分数。均分来自所有 12 个方向和匹配种子。

@@ -1,0 +1,10 @@
+{
+  "hidden_single_not_used": true,
+  "max_loss_error": 1.734723475976807e-18,
+  "n_losses": 1296,
+  "n_network": 240,
+  "n_shared": 162,
+  "n_unique": 1134,
+  "same_disabled": true,
+  "same_initial": true
+}

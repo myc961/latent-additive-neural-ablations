@@ -1,5 +1,7 @@
 # 如何核对结果与实现
 
+> 本页保存旧版实验记录。[查看当前主干实验](../README.md#ranking)。
+
 [首页](../README.md#ranking) · [方法来源](../methods/README.md) · [实现摘录](source/README.md) · [评估协议](../protocol/README.md)
 
 [核对主干改动和独立门控](../methods/module-audit.md) · [123 行逐项判定](../data/locations.csv)

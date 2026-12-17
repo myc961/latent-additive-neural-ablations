@@ -1,5 +1,7 @@
 # G80V-Disagreement · 候选偏离
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#gate)　**否·输出融合**　原版与门控在输出后按验证权重融合，其中一方的权重可以为零。两路编码器和解码器均保留原结构。

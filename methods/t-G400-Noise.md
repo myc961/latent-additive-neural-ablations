@@ -1,5 +1,7 @@
 # G400-Noise · 观测噪声
 
+> 历史对照，未纳入本次主干模块排名。[返回当前结果](../README.md#ranking)。
+
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
 [**主干加改模块？**](module-audit.md#gate)　**否·独立门控**　门控输出不混入原版结果。候选含另行训练的辅助网络预测，这个网络沿用 LatentAdditive 结构。

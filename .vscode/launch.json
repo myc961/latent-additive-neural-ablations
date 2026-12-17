@@ -2,6 +2,19 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "主干模块 · 核验分数与曲线",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/inside/code/verify.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1"
+      },
+      "justMyCode": true
+    },
+    {
       "name": "00 · 核验文件与划分",
       "type": "debugpy",
       "request": "launch",

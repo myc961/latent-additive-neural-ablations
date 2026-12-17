@@ -1,0 +1,34 @@
+{
+  "direct_max_abs": {
+    "ate_pearson": 4.1735422839916936e-08,
+    "ate_r2": 1.061173963812223e-06,
+    "mae": 9.675554288324228e-09,
+    "offset": 3.4034927966219986e-07,
+    "top20_pearson": 7.334377760681576e-08,
+    "top20_r2": 3.314130447851227e-07
+  },
+  "files": {
+    "cases.csv.gz": "2d34905550eaa4d534049607fc0ea9ec39508afcb9f631a80eeafd31da561c09",
+    "direct.csv.gz": "2ee171a44392fee5413949d90ff15a93b59ee372bfb7fdaba1fec17c0f8dc467",
+    "traces.csv.gz": "01a37e8e6f5c9ea448c38248363e6ded5155da71565cc9e282aaa1d772727843",
+    "vectors/zero__panel1__GSE90063_Nfkb1.npz": "8317afd4616c2bd521bc3f42089e3200b667c769e0513aeea3d3c834eb121f9c",
+    "vectors/zero__panel1__GSE90063_Stat1.npz": "32be974d9bc8354c21508882e79f754fefd0028bdd510f46b968b2a17ac8c2e2",
+    "vectors/zero__panel1__GSE90063_Stat3.npz": "373a07e42e4c13fcdf1b9fa736535f963c76fae370f6e2e224efb8be33c8ff4f",
+    "vectors/zero__panel2__GSE90063_Nfkb1.npz": "700e17a51d891edbf2287dbd9fa73726d1846d2d96be965473db5d2d330064b7",
+    "vectors/zero__panel2__GSE90063_Rel.npz": "928fb4b112af1e0f2463151c9f5f661b77096b1010393849d6ffba8ee21eec27",
+    "vectors/zero__panel2__GSE90063_Stat1.npz": "b57ba62ac0b31a1c077466f6f2ecd152e5d4be62ddf9379ac31d59e818d2e5c5",
+    "vectors/zero__panel3__GSE90063_Nfkb1.npz": "e45716d0c0e37640a385b52d03c09b1b61aa7dc6be95a796611536a003aed7de",
+    "vectors/zero__panel3__GSE90063_Spi1.npz": "64b3f475d86be0ba9d939207f00f1e94922d8a8096331001044975c6a491cab3",
+    "vectors/zero__panel3__GSE90063_Stat1.npz": "0accb55a6d2351c89971200a26d4fdef92310eb796146dcbe0297154ffc396d5",
+    "vectors/zero__panel4__GSE90063_Maff.npz": "29ef71eb72c66b64f01fffd24a4abd9f8af435605b1b670750931bb59c54c1b3",
+    "vectors/zero__panel4__GSE90063_Nfkb1.npz": "0094e9d60ab15fcc93fbc23be5a97f7efdb4f2bc1dc43d20708aeca9157281d8",
+    "vectors/zero__panel4__GSE90063_Stat1.npz": "f56248411f8f9773cb2993f394756f410c124428bbce7215ab456ea9d36ed4be"
+  },
+  "freeze": "3f6e73a9380e6c8fc2ee4e84a424a55920b284ece4e4548e481a2a98462a0d52",
+  "mode": "head",
+  "n_steps": 131880,
+  "n_trajectories": 1353,
+  "n_views": 4032,
+  "old_checked": 144,
+  "score_code": "dd75e82c30f2bbfd4224a1f744113dd546b49f55d4a75ba5c48e870b57ffe27c"
+}
