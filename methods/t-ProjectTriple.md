@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　调整反向传播的梯度，预测时仍走原来的两路编码、相加与解码。
+
 **改动位置**　[训练·梯度投影](latent-additive.md#changes)　调整冲突的重建梯度。原版的五步前向结构保持不变。
 
 **组内 · 方案**　当三靶的重建梯度与可见单靶方向冲突时，对冲突部分做投影，保留原验证规则。

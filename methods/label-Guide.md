@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#projection)　**是·仅训练**　将引导编号特征投影到 32 维。验证和预测把输入置零，影响只能通过训练后的权重传递。
+
 **改动位置**　[①＋③ 协变量](latent-additive.md#changes)　增加引导编号输入，映射到 32 维后与两路特征相加。验证和测试时该输入为零。
 
 **额外标签 · 方案**　用组内中心化的引导编号作辅助输入，验证和测试将该输入置零。只在 GSE90063 有相应记录。

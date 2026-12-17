@@ -36,24 +36,26 @@
 
 ## 改动接在哪里
 
+[查看 123 行的判定依据](module-audit.md) · [按方法逐一核对](README.md) · [历史代码分支](../training/source/README.md#positions)
+
 **① 两路输入 → ② 两个 MLP 分别提取特征 → ③ 特征逐维相加 → ④ MLP 解码 → ⑤ 扰动后的基因表达**
 
 步骤 ⑤ 输出基因表达。评分前还要减去匹配的对照表达，得到预测效应。表里的“⑤后”指对预测效应再做处理。训练损失和验证选轮单列，便于区分推理过程和训练过程。
 
-| 标签 | 对应位置 | 代表配置与做法 |
-| --- | --- | --- |
-| 原版参照 | ① 至 ⑤ | [Base](t-Base.md) 使用原来的两路编码、相加和解码。[标签实验参照](label-Base.md) 使用其中三个种子。 |
-| ①＋③ 协变量 | 增加输入，在相加处接入 | [Depth](label-Depth.md) 和 [Guide](label-Guide.md) 分别将深度或引导编号特征投影为 32 维，再加到两路特征上。[实现](../training/source/s2-label_data.md) |
-| 训练·参照约束 | 预测后的训练损失 | [Support](t-Support.md) 约束预测靠近可见搭档的均值。[ByBatch](t-ByBatch.md) 按捕获批次分别计算再平均。[实现](../training/source/s2-support_train.md) |
-| 训练·差值、换靶或均值约束 | 预测后的训练损失 | [Fix](t-Fix.md) 约束目标和搭档的预测差。[MeanEdge](t-MeanEdge.md) 同时约束共同均值和换靶差值。[实现](../training/source/s2-edge_train.md) |
-| 训练·方向或幅度、组合或一致性约束 | 预测后的训练损失 | [Sign-Evidence](t-Sign-Evidence.md) 约束效应方向。[UV-Complement](t-UV-Complement.md) 比较互补配对。[C](t-C.md) 检查组合背景一致性。 |
-| 训练·梯度投影 | 反向传播 | [ProjectBoth](t-ProjectBoth.md) 对双靶和三靶的冲突梯度做投影。[实现](../training/source/s2-project_train.md) |
-| 训练·微调 | 参数更新 | [Off](t-Off.md) 沿用重建目标继续更新，验证时允许保留初始权重。 |
-| 验证选轮 | 选择已有权重 | [Off_Center](sel-Off_Center.md) 改变计算验证误差的方式，训练轨迹复用。 |
-| ⑤后 等权融合 | 原版和门控各占一半 | [G80H-NoTeacher](t-G80H-NoTeacher.md) 沿用独立门控的训练记录，再与原版效应等权平均。 |
-| ⑤后 验证定权 | 依据验证结果融合 | [G80V-NoTeacher](t-G80V-NoTeacher.md) 在可见验证数据上估计混合比例。 |
-| ⑤后 辅助融合 | 保留均值并替换偏差 | [TransferAux](t-TransferAux.md) 保留主干均值，用辅助网络估计各靶点偏离均值的部分。 |
-| 独立门控 | 单独预测效应 | [G80-NoTeacher](t-G80-NoTeacher.md) 从四种观测候选中逐基因分配权重，最终输出不含原版预测。 |
+| 标签 | 主干加改模块？ | 对应位置 | 代表配置与做法 |
+| --- | --- | --- | --- |
+| 原版参照 | 原版 | ① 至 ⑤ | [Base](t-Base.md) 使用原来的两路编码、相加和解码。[标签实验参照](label-Base.md) 使用其中三个种子。 |
+| ①＋③ 协变量 | **是·新增投影** | 增加输入，在相加处接入 | [Depth](label-Depth.md) 在训练和预测时加入深度投影。[Guide](label-Guide.md) 只在训练时加入引导编号投影。两者各有一个打乱对照。[实现](../training/source/s2-label_data.md) |
+| 训练·参照约束 | 否 | 预测后的训练损失 | [Support](t-Support.md) 约束预测靠近可见搭档的均值。[ByBatch](t-ByBatch.md) 按捕获批次分别计算再平均。[实现](../training/source/s2-support_train.md) |
+| 训练·差值、换靶或均值约束 | 否 | 预测后的训练损失 | [Fix](t-Fix.md) 约束目标和搭档的预测差。[MeanEdge](t-MeanEdge.md) 同时约束共同均值和换靶差值。[实现](../training/source/s2-edge_train.md) |
+| 训练·方向或幅度、组合或一致性约束 | 否 | 预测后的训练损失 | [Sign-Evidence](t-Sign-Evidence.md) 约束效应方向。[UV-Complement](t-UV-Complement.md) 比较互补配对。[C](t-C.md) 检查组合背景一致性。 |
+| 训练·梯度投影 | 否 | 反向传播 | [ProjectBoth](t-ProjectBoth.md) 对双靶和三靶的冲突梯度做投影。[实现](../training/source/s2-project_train.md) |
+| 训练·微调 | 否 | 参数更新 | [Off](t-Off.md) 沿用重建目标继续更新，验证时允许保留初始权重。 |
+| 验证选轮 | 否 | 选择已有权重 | [Off_Center](sel-Off_Center.md) 改变计算验证误差的方式，训练轨迹复用。 |
+| ⑤后 等权融合 | 否 | 原版和门控各占一半 | [G80H-NoTeacher](t-G80H-NoTeacher.md) 沿用独立门控的训练记录，再与原版效应等权平均。 |
+| ⑤后 验证定权 | 否 | 依据验证结果融合 | [G80V-NoTeacher](t-G80V-NoTeacher.md) 在可见验证数据上估计混合比例。 |
+| ⑤后 辅助融合 | 否 | 保留均值并替换偏差 | [TransferAux](t-TransferAux.md) 保留主干均值，用辅助网络估计各靶点偏离均值的部分。 |
+| 独立门控 | 否 | 单独预测效应 | [G80-NoTeacher](t-G80-NoTeacher.md) 从四种观测候选中逐基因分配权重，最终输出不含原版预测。 |
 
 NoTeacher 去掉两种含辅助网络预测的候选。门控训练仍用可见单靶的实测效应计算误差，零测时隐藏的目标单靶只用于最终评分。[门控训练实现](../training/source/s3-gate.md) · [各配置的改动位置](README.md) · [输出与选轮](../results/readouts.md)
 
@@ -61,13 +63,13 @@ NoTeacher 去掉两种含辅助网络预测的候选。门控训练仍用可见�
 
 ## 两路特征提取的代码位置
 
-以下保留实现说明，供定位历史代码。当前组内评分表不含这些分支的实验分数。
+以下为历史代码，未纳入当前组内评分。插入分支后都保留了原来的两路编码与解码。
 
-| 代码 | 改动位置 | 和主干如何连接 |
-| --- | --- | --- |
-| [PairComplex、PairSym、PairFree、PairDiff、PairFlip](../training/paired_features.py) | ② 对照表达 MLP 第一层 | 从组合与对应背景构造配对特征，送入表达编码器第一层。五个版本共用这条路线。 |
-| [MLoRE](../training/source/s8-MLoRE-adapters.md) | ② 扰动 MLP 输出，③ 相加前 | 在扰动表示上加入低秩专家的修正。 |
-| [Wukong](../training/source/s8-Wukong-adapters.md) | ② 扰动 MLP 输出，③ 相加前 | 将成对靶点的交互特征投影后加入扰动表示。 |
-| [DCDA](../training/source/s6-graph.md)、[CDS](../training/source/s7-adapters.md) | ② 扰动 MLP 输出，③ 相加前 | 分别从图结构和注意力分支提供修正。 |
+| 代码 | 主干加改模块？ | 改动位置 | 和主干如何连接 |
+| --- | --- | --- | --- |
+| [PairComplex、PairSym、PairFree、PairDiff、PairFlip](../training/paired_features.py) | 是·仅代码 | ② 对照表达 MLP 第一层 | 保留首层，先将配对投影加到首层输出，再接回表达编码器的后续层。 |
+| [MLoRE](../training/source/s8-MLoRE-adapters.md) | 是·仅代码 | ② 扰动 MLP 输出，③ 相加前 | 在扰动表示上加入低秩专家的修正。 |
+| [Wukong](../training/source/s8-Wukong-adapters.md) | 是·仅代码 | ② 扰动 MLP 输出，③ 相加前 | 成对交互投影加到扰动表示。若标签只有一个非零分量，成对乘积为零，原始 Wukong 适配分支的直接增量也为零。 |
+| [DCDA](../training/source/s6-graph.md)、[CDS](../training/source/s7-adapters.md) | 是·仅代码 | ② 扰动 MLP 输出，③ 相加前 | 分别从图结构和注意力分支提供修正。 |
 
 这些实现保留原来的逐维相加和 MLP 解码。[其他代码和论文出处](../training/source/README.md#positions)

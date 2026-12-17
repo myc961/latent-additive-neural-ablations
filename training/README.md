@@ -2,6 +2,8 @@
 
 [首页](../README.md#ranking) · [方法来源](../methods/README.md) · [实现摘录](source/README.md) · [评估协议](../protocol/README.md)
 
+[核对主干改动和独立门控](../methods/module-audit.md) · [123 行逐项判定](../data/locations.csv)
+
 ## 从一个分数查到对应的训练记录
 
 以 GSE90063 第 1 组 Stat3 零测、种子 42 为例。先打开 [组内原版](../gallery/plots/t-Base.png)、[独立门控](../gallery/plots/t-G80-NoTeacher.png) 和 [等权融合](../gallery/plots/t-G80H-NoTeacher.png)。每张图左侧用同一批测试细胞汇总出的实测效应与该次预测作比较，右侧显示同一次拟合的训练和验证记录。此例只有一个方向与一个种子。首页的均分涉及多个方向和种子。

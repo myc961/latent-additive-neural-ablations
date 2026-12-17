@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**原版**　保留两个编码器、逐维相加和解码器，作为同一批种子的对照。
+
 **改动位置**　[原版参照](latent-additive.md#changes)　保留①至⑤。组内主表用六个种子，标签实验从中取三个配对种子。
 
 **额外标签 · 原版**　复用三个种子的组内原版，不增加引导编号或对照深度输入。

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·只选轮次**　从已有的训练轨迹选择权重，不增加前向计算分支。
+
 **改动位置**　[验证选轮](latent-additive.md#changes)　使用原有训练过程，改变可见验证数据的评分方式，用于选择训练轮次。
 
 **验证选轮 · 验证诊断**　按可见验证单靶的细胞数加权合并批次误差。复用 Off 的同一微调轨迹。

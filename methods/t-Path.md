@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　改动训练目标或约束，预测时仍走原来的两路编码、相加与解码。
+
 **改动位置**　[训练·差值约束](latent-additive.md#changes)　对目标与搭档的预测差施加约束。不同设置改变参照、差值方向或权重。
 
 **组内 · 方案**　按路径内积估计差分强度，不扣共享测量误差。

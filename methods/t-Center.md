@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　改动训练目标或约束，预测时仍走原来的两路编码、相加与解码。
+
 **改动位置**　[训练·参照约束](latent-additive.md#changes)　在训练时约束预测效应与指定参照的距离。约束对象、强度或参照由对照设置决定。
 
 **组内 · 训练改动**　把向搭档均值靠近的惩罚施加在三个查询的预测均值上。

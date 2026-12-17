@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　沿用原网络和重建目标继续更新参数。
+
 **改动位置**　[训练·微调](latent-additive.md#changes)　沿用重建目标微调，作为加入额外约束的对照。
 
 **组内 · 训练对照**　不添加方向监督。

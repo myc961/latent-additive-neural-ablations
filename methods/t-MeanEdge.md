@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　改动训练目标或约束，预测时仍走原来的两路编码、相加与解码。
+
 **改动位置**　[训练·均值约束](latent-additive.md#changes)　约束三个预测的共同均值，带 Edge 或 ID 的配置还约束换靶差值或方向。
 
 **组内 · 方案**　用可见单靶的训练平均效应约束三个单靶预测的平均值。以同背景双靶差分约束预测单靶之差，并按测量噪声减弱证据。

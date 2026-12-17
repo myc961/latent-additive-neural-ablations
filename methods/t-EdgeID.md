@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#scope)　**否·训练调整**　改动训练目标或约束，预测时仍走原来的两路编码、相加与解码。
+
 **改动位置**　[训练·换靶约束](latent-additive.md#changes)　约束不同靶点的预测差。对照改变差值、可靠性或权重，EdgeID 同时约束方向。
 
 **组内 · 方案**　以同背景双靶差分约束预测单靶之差，并按测量噪声减弱证据。用可见训练单靶之间的差异方向约束预测的方向。

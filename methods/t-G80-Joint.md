@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#gate)　**否·独立门控**　门控输出不混入原版结果。候选含另行训练的辅助网络预测，这个网络沿用 LatentAdditive 结构。
+
 **改动位置**　[独立门控](latent-additive.md#changes)　由门控网络直接给出效应估计，不混入原版的预测。
 
 **组内 · 单独读出**　同时使用候选偏离和测量不确定性。训练门控 80 步，单独输出门控预测。

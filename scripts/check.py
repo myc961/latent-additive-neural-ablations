@@ -89,10 +89,21 @@ def ranking():
     assert set(names)<=scores.keys()
     labels={r["method"]:r["change_location"] for r in items("locations.csv")}
     assert len(labels)==123 and all(labels.values())
+    locations={r["method"]:r for r in items("locations.csv")}
+    modules={name:r["backbone_module"] for name,r in locations.items()}
+    assert {name for name,label in modules.items() if label.startswith("是·")} == {
+        "label-Depth","label-Guide","label-DepthShuffle","label-GuideShuffle"}
+    assert {name for name,label in modules.items() if label=="原版"} == {"label-Base","t-Base"}
+    for name,r in locations.items():
+        assert r["module_reason"] and r["prediction_path"] and r["backbone_module"]
+        page=(ROOT/r["method_file"]).read_text(encoding="utf-8-sig")
+        assert "**"+r["backbone_module"]+"**" in page and r["module_reason"] in page, name
     last=math.inf
     for pos,q in enumerate(ranked,1):
         assert int(q["position"])==pos
         assert q["change_location"]==labels[q["original_file"]]
+        for field in ("backbone_module","prediction_path"):
+            assert q[field]==locations[q["original_file"]][field]
         assert (ROOT/"methods"/(q["original_file"]+".md")).is_file()
         row=scores[q["scope"],q["code"]]
         assert q["seeds"]==row["n_seed"]

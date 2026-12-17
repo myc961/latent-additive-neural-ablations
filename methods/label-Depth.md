@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+[**主干加改模块？**](module-audit.md#projection)　**是·预测使用**　将测序深度投影到 32 维，训练、验证和预测都加入特征和。
+
 **改动位置**　[①＋③ 协变量](latent-additive.md#changes)　增加对照测序深度输入，映射到 32 维后与两路特征相加。
 
 **额外标签 · 方案**　用训练对照的总计数做对数变换和批次内标准化，再与匹配对照一同输入模型。

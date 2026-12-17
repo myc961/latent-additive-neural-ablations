@@ -19,6 +19,15 @@ class WithInfo(Variant):
         return self.net.decoder(torch.cat([z+u+which@self.W,bc],1),library_size=None)
 ```
 
+## `inputs`
+
+第 15 至 16 行。
+
+```python
+def inputs(aug,vr,kind):
+    return aug[vr] if kind.startswith('Depth') else np.zeros((len(vr),aug.shape[1]),dtype='f')
+```
+
 ## `channels`
 
 第 38 至 46 行。
