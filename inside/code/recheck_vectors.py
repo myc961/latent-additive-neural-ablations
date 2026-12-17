@@ -50,7 +50,7 @@ def main():
     ap.add_argument('--results',type=Path,required=True)
     ap.add_argument('--folds',type=Path,required=True)
     ap.add_argument('--out',type=Path,required=True)
-    ap.add_argument('--modes',nargs='+',choices=['main','head','back','first','retained'],default=['main','head','back','first','retained'])
+    ap.add_argument('--modes',nargs='+',choices=['main','head','back','first','retained','confirm','thinfirst','thinpath'],default=['main','head','back','first','retained'])
     a=ap.parse_args()
     folds={row['unit']:row for row in load(a.folds)}
     assert len(folds)==12

@@ -1,16 +1,20 @@
 # LatentAdditive · GSE90063 单靶零测
 
-[20 项总表](#ranking) · [从第一轮接入](inside/first.md) · [少细胞复核](inside/small.md) · [预测与损失曲线](inside/plots.md) · [原版与新增模块](#backbone) · [五项指标](inside/metrics.md) · [训练与划分](inside/protocol.md) · [代码与复算](inside/reproduce.md) · [改造前的固定版本](https://github.com/myc961/latent-additive-neural-ablations/tree/9e96495e6906b113d3de3482a1909469ef82bc25)
+[20 项总表](#ranking) · [旧方法逐项对照](inside/mapping.md) · [六种子联合训练](inside/follow.md#score) · [同组合减量](inside/volume.md) · [从第一轮接入](inside/first.md) · [少细胞复核](inside/small.md) · [预测与损失曲线](inside/plots.md) · [原版与新增模块](#backbone) · [五项指标](inside/metrics.md) · [训练与划分](inside/protocol.md) · [代码与复算](inside/reproduce.md) · [改造前的固定版本](https://github.com/myc961/latent-additive-neural-ablations/tree/9e96495e6906b113d3de3482a1909469ef82bc25)
 
 <a id="ranking"></a>
 
 ## 20 项主干改造 · GSE90063 零测 · ATE-Pearson
 
-**从第一轮一起训练时，[Flat](inside/first.md#directions) 的 ATE-Pearson 由 0.670159 升至 0.690352（+0.020193）。** 在同一批 3 个种子、12 个还原方向中，3 个种子和 11 个方向上涨。权重错位对照 Permute 为 0.690349，两者只差 0.0000032，现有比较无法证明特定基因权重是主要原因。[原版和所有接法的五项指标](inside/first.md)
+**从第一轮一起训练**　[Flat](inside/methods/Flat.md) 在初始三种子下相对原版变化 +0.020193，追加三种子下变化 +0.010466。合并六种子后，原版 **0.676393**，Flat **0.691722**（+0.015330），6/6 个种子和 10/12 个方向上升。按合并均分，最高项为 Flat（0.691722）。[19 种接法与等权门控、原版](inside/follow.md#score) · [五项指标](inside/follow.md#all)
 
-**在已训练的主干上只加模块，20 项都没有超过同预算普通微调。** 六种子原版为 **0.674956**，原版继续训练为 **0.679870**，单加模块最高的 [Half](inside/methods/Half.md) 为 **0.679826**。相对原版提高 0.004870，相对同预算微调低 0.000044。
+**分支提供了什么**　Flat 与同参数量的 Null0 相差 +0.003089，与基因权重错位对照 Permute 相差 +0.00092496。Null0 同时去掉参照并把自身特征系数固定为 1。总增量还包含联合训练改变原版参数的影响。[同一权重关闭分支及门控消融](inside/follow.md#mechanism) · [分组权重与参照的实际差异](inside/strengths.md)
+
+**从已训练权重继续微调时，20 项都没有超过同预算普通微调。** 此处种子与联合训练部分不同。微调前的六种子原版为 **0.674956**，原版继续训练为 **0.679870**，单加模块最高的 [Half](inside/methods/Half.md) 为 **0.679826**。相对原版提高 0.004870，相对同预算微调低 0.000044。每项有 30/72 次选中第 0 步，预测与原版相同。[逐次核对主干和分支](inside/paths.md)
 
 **继续使用对应的旧损失时，18 项中有 17 项在加模块后均值上涨。** [ByBatch](inside/methods/ByBatch.md) 总分最高，模块增量 +0.000786。[Always](inside/methods/Always.md) 增量最大，为 +0.001101。固定在旧对照选出的步数时，Always 增量为 +0.000248。[查看选点带来的差异](inside/steps.md)
+
+**门控对照**　[PathGate](inside/methods/PathGate80.md) 在联合训练时相对原版提高 +0.012765，相对固定等权只高 +0.000319。减量 A 与 B 的门控和等权顺序相反。[对照实验](inside/volume.md) · [Flat 分种子结果](inside/follow.md#seeds)
 
 ### 从已训练权重继续微调
 
@@ -39,11 +43,19 @@
 | [NullFix](inside/methods/NullFix.md) | 校正差分 | 9 | 0.679770 | −0.000100 | 0.714015 | 0.714361 | +0.000347 |
 | [Always](inside/methods/Always.md) | 固定强度 1 | 8 | 0.679770 | −0.000100 | 0.714056 | 0.715158 | +0.001101 |
 
-旧序指[原榜前 20 项](https://github.com/myc961/latent-additive-neural-ablations/blob/9e96495e6906b113d3de3482a1909469ef82bc25/README.md#ranking)。PathGate80 和 PathGate400 共用一个网络和同一条训练轨迹，分别在前 80 和 400 步内选点。其余配置均用 40 步。普通微调在三个预算下选中的模型相同。随机、反向和打乱项保留为对照。20 行包含两种门控预算，覆盖 19 种接法或设置。
+[逐项查看原来做什么、现在加在哪一步](inside/mapping.md)。旧序指[原榜前 20 项](https://github.com/myc961/latent-additive-neural-ablations/blob/9e96495e6906b113d3de3482a1909469ef82bc25/README.md#ranking)。PathGate80 和 PathGate400 共用一个网络和同一条训练轨迹，分别在前 80 和 400 步内选点。其余配置均用 40 步。普通微调在三个预算下选中的模型相同。随机、反向和打乱项保留为对照。20 行包含两种门控预算，覆盖 19 种接法或设置。
+
+## 同一接法换训练种子后表现如何
+
+[初始三种子](inside/first.md)和[追加三种子](inside/follow.md)共用测试细胞。各种子内先与自己的原版作差，再等权平均。
+
+![两批训练种子的配对差和六种子综合结果](inside/plots/seed-check.png)
 
 ## 哪些结果值得进一步验证
 
-**[从第一轮就加模块](inside/first.md)**　3 个种子下有 16/19 种接法高于同期原版。最高分为 Flat 的 0.690352，相对 0.670159 变化 +0.020193。
+**[从第一轮接入后再看少细胞条件](inside/volume.md)**　只减少每个双靶和三靶组合中不同的训练细胞，三种子不变。Flat 对配对原版的增量为原量 +0.020193、减量 A +0.044796、减量 B +0.034253。
+
+**[初始三种子筛选](inside/first.md)**　3 个种子下有 16/19 种接法高于同期原版。最高分为 Flat 的 0.690352，相对 0.670159 变化 +0.020193。
 
 **[三靶训练细胞少于 50 的组](inside/panels.md)**　在原样本量下，按第 2、3、4 组取平均，只加模块有 0/20 项超过同预算微调，保留旧损失后有 15/18 项超过同损失对照。三组的靶点和细胞数同时不同。
 
@@ -54,6 +66,8 @@
 ![各训练条件下相对各自对照的变化](inside/plots/comparison.png)
 
 <a id="labels"></a>
+
+<a id="retained-inputs"></a>
 
 ## 原有的主干改动 · 3 个种子
 
@@ -73,7 +87,7 @@
 
 **① 对照与扰动输入 → ② 两个 MLP 提取特征 → ③ 逐维相加 → ④ 原 MLP 解码 → ⑤ 扰动后基因表达**
 
-新增分支放在 **② 与 ③ 之间**，只给单靶的扰动向量加一个 32 维的修正向量。G80 和 G400 只提供构造四条路径的思路。旧独立门控的权重和预测都没有进入新模型。[作者原图与本项目公式](inside/design.md) · [前向代码](inside/code/inside.py) · [关闭分支与梯度核验](inside/protocol.md#checks)
+新增分支放在 **② 与 ③ 之间**，只给单靶的扰动向量加一个 32 维的修正向量。G80 和 G400 只提供构造四条路径的思路。旧独立门控的权重和预测都没有进入新模型。[作者原图与本项目公式](inside/design.md) · [前向代码](inside/code/inside.py) · [关闭分支与梯度核验](inside/protocol.md#checks) · [用 2,142 份选中权重核对原解码器](inside/paths.md)
 
 ![同一原版双编码和解码链上的内部残差](inside/plots/architecture.png)
 

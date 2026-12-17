@@ -30,7 +30,7 @@ python inside/code/extract_curve.py --mode head --phase primary --arm PathGate80
 python inside/code/extract_curve.py --mode back --phase retained --arm ByBatch --draw 1217 --seed 42 --out reproduced --plot
 ```
 
-可用的 unit 见[12 折索引](data/folds.csv)。例图固定使用 `zero__panel1__GSE90063_Stat3`。每条结果记录的键由训练场景、方向、种子、抽样号、实验阶段、配置和视图组成。[按方法直接查看图片](plots.md)
+可用的 unit 见[12 折索引](data/folds.csv)。例图固定使用 `zero__panel1__GSE90063_Stat3`。本页追加实验的曲线导出见[第 6 节](#follow-up)。每条结果记录的键由训练场景、方向、种子、抽样号、实验阶段、配置和视图组成。[按方法直接查看图片](plots.md)
 
 | 目录或字段 | 含义 |
 | --- | --- |
@@ -54,7 +54,7 @@ python inside/code/plot_groups.py --input inside/data --out reproduced/summary/c
 
 ### 全部向量复核的范围
 
-本地用独立计算方法逐条复算了 28,944 条指标记录，覆盖主实验、从第一轮接入和减量复核，包含关闭分支等诊断视图。每次检查 2,000 个基因的顺序、实测和预测向量指纹，再用中心化后的单位向量内积计算相关系数，核对五项评分。[按折差异](data/vector-audit.csv) · [独立校验代码](code/recheck_vectors.py)
+首批结果用独立计算方法逐条复算了 28,944 条指标记录，覆盖主实验、从第一轮接入和减量复核，包含关闭分支等诊断视图。每次检查 2,000 个基因的顺序、实测和预测向量指纹，再用中心化后的单位向量内积计算相关系数，核对五项评分。[按折差异](data/vector-audit.csv) · [独立校验代码](code/recheck_vectors.py)
 
 公开版本能复核各折记录数、预测指纹的数量、已披露示例向量和全部汇总。其余逐基因向量只在本机保留，因此本地复算表和第三方可直接重算的范围不同。方案指纹涵盖本地归档依赖和跨环境代码。[校验程序](code/verify.py) 检查已发布部分的文件指纹及所有训练清单，不会声称校验了未提供的文件。
 
@@ -117,8 +117,8 @@ python inside/code/score_run.py --run reproduced/withloss42 --release reproduced
 ### 改变训练情景
 
 - 路径门控训练用 `--phase primary --arm PathGate --cap 80` 或 `--cap 400`。匹配的对照为 `--phase control --arm EqualGate` 和 `--phase control --arm Off`，保持 cap 相同。已发布的两档结果来自同一条轨迹。命令行单次运行导出所选预算对应的记录。
-- 第一轮接入用 `--phase joint --arm ByBatch`，删除 `--start`，种子仅限 42、314、2718。第一轮接入走逐细胞训练，预算由验证集早停决定。
-- 减量用 `--mode head --draw 1103`，或者 `--mode back --draw 1217`。必须先以相同 mode、draw、seed 和方向准备减量 Base，随后所有比较组传入该 Base 的目录。`--phase legacy` 对应减量同损失补充，仅发布找到真实历史配对的 11 项。
+- 第一轮接入用 `--phase joint --arm ByBatch`，删除 `--start`，初始批使用 42、314、2718，原量追加批使用 51735、44345、37769。第一轮接入走逐细胞训练，预算由验证集早停决定。
+- 减量用 `--mode head --draw 1103`，或者 `--mode back --draw 1217`。继续微调时先按相同 mode、draw、seed 和方向准备减量 Base，再通过 --start 传入该 Base 的目录。从第一轮联合训练时分开运行 base 和 joint，两者都不传 --start。`--phase legacy` 对应减量同损失补充，仅发布找到真实历史配对的 11 项。
 - 公开版本的 `--phase legacy` 是旧损失加结构。只保留旧损失用 `--phase former`，不会构建新增投影。表中旧对照来自已完成的历史存档。可在[固定记录](../data/runs.csv.gz)按 scope、unit、seed、draw、model 查询。精简的逐次训练入口与原始多折调度器分开维护。
 
 ## 5　复算汇总表
@@ -135,3 +135,68 @@ python inside/code/trend.py --input inside/data --out reproduced/tables/trend.cs
 ```
 
 主实验、第一轮接入、两套减量、减量同损失实验分开封存与评分。[预先写下的计划和事后分析说明](data/plans)保留其原始版本。计划指纹指向本地调度和训练存档，当前仓库的字节校验清单为 [SHA256SUMS](../SHA256SUMS)。
+
+<a id="follow-up"></a>
+
+## 6　追加种子、细胞减量和权重回放
+
+追加实验沿用[已锁定的逐细胞训练代码](code/cellwise.py)及[事先写下的核对方案](data/plans/FOLLOWUP.md)。完整模型参数和全部逐基因向量留在本地，仓库提供每次分数、原始误差、散点样例向量、训练指纹和回放记录。
+
+本地独立核对过的指标记录共 32,436 条，包含同一份权重的开关对照等诊断视图。两批逐细胞联合训练和相应减量实验中，从头训练的 2,178 份模型权重均用复现程序逐份加载，分别核对打开和关闭分支时的预测。该数字不重复计入等价接法和复用的历史原版。
+
+公开校验命令逐项检查回放记录，并直接从公布的例子向量复算五项评分。未公开的向量只能在本地核查或用公开数据重建。运行环境的浮点库和设备差异可能影响逐位一致性。
+
+| 实验 | 任务清单 | 权重索引 | 开关差异 | 补充记录 |
+| --- | --- | --- | --- | --- |
+| 首次训练 | [计划](data/first-plan.csv) | [训练记录](data/audit/first-fits.csv.gz) | [直接回放](data/first-portable.csv.gz) | [逐方向](data/first/directions.csv) |
+| 新增三种子 | [计划](data/confirm-plan.csv) | [训练记录](data/audit/confirm-fits.csv.gz) | [直接回放](data/confirm-portable.csv.gz) | [向量核验](data/confirm-vectors.csv) |
+| 减量四项 | [计划](data/thinfirst-plan.csv) | [训练记录](data/audit/thinfirst-fits.csv.gz) | [直接回放](data/thinfirst-portable.csv.gz) | [向量核验](data/thinfirst-vectors.csv) |
+| 减量门控 | [计划](data/thinpath-plan.csv) | [训练记录](data/audit/thinpath-fits.csv.gz) | [直接回放](data/thinpath-portable.csv.gz) | [向量核验](data/thinpath-vectors.csv) |
+
+下列绘图命令会把图存到 reproduced。逐项重算 CSV 时，先在副本内执行，以保留原始校验和。
+
+~~~bash
+python inside/code/verify_follow.py
+python inside/code/plot_repeat.py --input inside/data --out reproduced --sections confirm thinfirst thinpath
+python inside/code/plot_follow.py --input inside/data --out reproduced
+python inside/code/direction_review.py --input inside/data --out reproduced --blocks thinfirst thinpath
+~~~
+
+<details>
+<summary>重新计算追加实验的全部汇总表</summary>
+
+~~~bash
+python inside/code/follow_summary.py --input inside/data --section confirm
+python inside/code/contrast.py --input inside/data --section confirm
+python inside/code/follow_summary.py --input inside/data --section thinfirst
+python inside/code/contrast.py --input inside/data --section thinfirst
+python inside/code/follow_summary.py --input inside/data --section thinpath
+python inside/code/contrast.py --input inside/data --section thinpath
+~~~
+
+</details>
+
+### 单方向复现示例
+
+以下为 Bash 命令。沿用第 3 节准备好的数据，UPSTREAM 指向固定版本的 PerturBench 源码，FOLD 指向该方向准备好的输入文件夹，RELEASE 指向 31 法仓库。将输出写入新目录，以免覆盖已有结果。历史原版已经运行过，无须为查看曲线重新训练。
+
+~~~bash
+UPSTREAM=reproduced/perturbench
+FOLD=reproduced/input-p1-stat3
+RELEASE=reproduced/benchmark
+python inside/code/extract_curve.py --mode first --draw 0 --phase joint --arm Flat --unit zero__panel1__GSE90063_Stat3 --seed 51735 --out reproduced --plot
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/confirm-Base --phase base --arm Base --unit zero__panel1__GSE90063_Stat3 --seed 51735
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/confirm-Base
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/confirm-Flat --phase joint --arm Flat --unit zero__panel1__GSE90063_Stat3 --seed 51735
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/confirm-Flat
+python inside/code/extract_curve.py --mode head --draw 1103 --phase joint --arm Flat --unit zero__panel1__GSE90063_Stat3 --seed 42 --out reproduced --plot
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/thinfirst-Base --phase base --arm Base --unit zero__panel1__GSE90063_Stat3 --seed 42 --mode head --draw 1103
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/thinfirst-Base
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/thinfirst-Flat --phase joint --arm Flat --unit zero__panel1__GSE90063_Stat3 --seed 42 --mode head --draw 1103
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/thinfirst-Flat
+python inside/code/extract_curve.py --mode head --draw 1103 --phase joint --arm PathGate --unit zero__panel1__GSE90063_Stat3 --seed 42 --out reproduced --plot
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/thinpath-Base --phase base --arm Base --unit zero__panel1__GSE90063_Stat3 --seed 42 --mode head --draw 1103
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/thinpath-Base
+python inside/code/portable.py --upstream "$UPSTREAM" --input "$FOLD" --out reproduced/thinpath-PathGate --phase joint --arm PathGate --unit zero__panel1__GSE90063_Stat3 --seed 42 --mode head --draw 1103
+python inside/code/score_run.py --release "$RELEASE" --run reproduced/thinpath-PathGate
+~~~

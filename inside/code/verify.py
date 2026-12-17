@@ -209,5 +209,8 @@ def main():
         compare(DATA,'trend.csv',trends)
         print('Published plan inputs matched',chain())
         print('Local vector audit rows in the ledger',check_additional_tables())
+        if (DATA/'audit/follow-up.json').is_file():
+            from verify_follow import check
+            check(folds)
     print('OK. This verifies released records and example vectors. It does not re-train.')
 if __name__=='__main__':main()

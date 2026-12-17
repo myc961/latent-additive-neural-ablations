@@ -1,6 +1,8 @@
 # Permute · 权重错位对照
 
-[首页排名](../../README.md#ranking) · [原版图与公式](../design.md#blocks) · [五项指标](../metrics.md) · [复算步骤](../reproduce.md) · [全部图](../plots.md)
+[首页排名](../../README.md#ranking) · [旧方法与新接法](../mapping.md) · [原版图与公式](../design.md#blocks) · [五项指标](../metrics.md) · [复算步骤](../reproduce.md) · [全部图](../plots.md)
+
+[逐折输入强度与单项对照](../strengths.md)
 
 ## 从哪里改来
 
@@ -138,6 +140,12 @@
 第一行和原版逐细胞训练配对。后三行和相同训练数据、相同预算的普通微调配对。保留损失的增量和对应原损失比较。没有匹配的旧损失则留空。
 
 [第一轮接入的预测与训练曲线](../plots/first/joint-Permute.png) · [三种子比较](../first.md) · [组合细胞减量](../small.md)
+
+## 从第一轮接入的追加复核
+
+**[六种子联合训练](../follow.md#score)**　从第一轮接入 Permute，初始和追加批相对原版变化分别为 +0.020190、+0.008620。配对原版合并均分 0.676393，本项 0.690797（+0.014405）。有 6/6 个训练种子、10/12 个方向上升。[与同批原版的预测和曲线](../plots/confirm/main/Permute.png)
+
+**[同组合减量](../volume.md)**　固定初始 3 个训练种子。A 和 B 相对对应减量原版的变化为 +0.041534、+0.037187。[A 图](../plots/thinfirst/head/Permute.png) · [B 图](../plots/thinfirst/back/Permute.png)
 
 ## 定位原始训练记录
 

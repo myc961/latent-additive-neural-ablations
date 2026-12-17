@@ -1,0 +1,50 @@
+{
+  "arms": [
+    "Base",
+    "PathGate",
+    "EqualGate",
+    "ByBatch",
+    "Precision",
+    "Individual",
+    "NullFlip",
+    "Null0",
+    "Always",
+    "NullFix",
+    "Support",
+    "Flat",
+    "Permute",
+    "LeaveOne",
+    "Decile",
+    "Random",
+    "Half",
+    "NullPath",
+    "Flip",
+    "Tie",
+    "Swap"
+  ],
+  "cuda": "12.8",
+  "files": {
+    "checks/assignment.csv": "693d0ad13918813fdcc53ed99009605ba490af606d9e99eb820a723cc98b4b3c",
+    "checks/device-audit.csv": "d41f38e75a37f2b760f70cf7c1a241dbd34959c466f3807cc2c3d8091901f0ff",
+    "design/FOLLOWUP.md": "07f682ae819b79b8dc1a4c13171ca5dbdf8806103c4be7a0566c90d936b964bd",
+    "design/first-lock.json": "4083abcd64db9fb4b411b81b28378d1426f552d44d32e576c0c21a09566e3aeb",
+    "design/lock.json": "ca17ad3993893b495d81f442ec6d66bbc65c64fa67497f0d9e69d9909c499a29",
+    "design/reduced-lock.json": "7905d73b6cda69d272ad6f9c39b0b2c52c422fb1d3cae981bf1153c7981290d0",
+    "src/cellwise.py": "37ec3d50f7c51fd39511051ea810bf8b181f954a630665b6f8651088c0d9d482",
+    "src/features.py": "8d654d81ddd89aa482a939ca686563e84b1b4d41ca95a54cf36c9731a3bb726f",
+    "src/inside.py": "23cf31383caa1ea5afd6c4905121db87cbe51022860629f081417d106d1d24fd",
+    "src/manual.py": "f20e20f1ec1420554e1b23f8c30c4bb119538c61e93cab9cbebba231756b5bfe",
+    "src/repeat.py": "21c7e7220de7aab75bc357969260c06abada15d5a896180dba801022f364bebd"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "n": 675,
+  "plan": "8c5c4698a2742f992d7372bf9915b77cbe052eee1239bec3ffcf65eb36679c4c",
+  "section": "confirm",
+  "seeds": [
+    51735,
+    44345,
+    37769
+  ],
+  "time": "2026-12-18T00:42:26+08:00",
+  "torch": "2.8.0+cu128"
+}

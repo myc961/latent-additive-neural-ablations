@@ -1,5 +1,7 @@
 # 评分和改变量
 
+[六种子联合训练](follow.md#score) · [同组合减量](volume.md)
+
 [首页](../README.md#ranking) · [数据划分](protocol.md) · [原版及改动公式](design.md) · [预测与曲线](plots.md) · [复算](reproduce.md)
 
 主指标是在每折 2,000 个基因上算出的 ATE-Pearson。ATE-R² 比较预测与实测的幅度。Top20 按实测效应绝对值选出 20 个基因，重新计算 Pearson 和 R²。MAE 为 2,000 个基因的平均绝对误差。前四列越高越好，MAE 越低越好。所有 Δ 均为加模块减配对对照，MAE 的负差表示改善。

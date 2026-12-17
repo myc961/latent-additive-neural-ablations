@@ -1,5 +1,9 @@
 # 从第一轮开始接入内部模块
 
+[哪些比较只改变了权重对应](strengths.md)。Flat 与 Null0 在参照和自身系数两处都有差异。
+
+[六种子联合训练](follow.md#score) · [同组合减量](volume.md)
+
 [首页](../README.md#ranking) · [接入位置](design.md) · [实验方案](data/plans/FIRST_EPOCH.md) · [组合减量](small.md) · [分组结果](panels.md)
 
 **19 种接法中有 16 种的平均 ATE-Pearson 高于同三种子原版。** 原版为 0.670159，最高的 [Flat](methods/Flat.md) 为 0.690352，平均差 +0.020193。它在 3/3 个种子、11/12 个方向上升。所有接法的均值差范围为 −0.012872 至 +0.020193。

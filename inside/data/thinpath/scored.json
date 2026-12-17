@@ -1,0 +1,23 @@
+{
+  "code": "ce3d3f7d334a9961d5b237bbd3bfe5ce15be7f1258de54ab919b052cca2b2679",
+  "files": {
+    "cases.csv.gz": "e324f2e7f26e2727618020ae60789eb242c48d959cde2573e507049b1d873efb",
+    "traces.csv.gz": "79a4d9794539a1b7f754ca808cc08b64314caacc883c2a92de30b2a6b5b64530",
+    "vectors/zero__panel1__GSE90063_Nfkb1.npz": "f2a92d5813a11611afa80ff73aa7b7fd45b71ddf605596012a87efef54fbb790",
+    "vectors/zero__panel1__GSE90063_Stat1.npz": "4e963cb60a0c5c1855ed8ccac5b49b422352c8fd8409cf49480db9494210986d",
+    "vectors/zero__panel1__GSE90063_Stat3.npz": "3a894b828867a7a242c8aaf04dc07ff7d28de1bda6663d10b4961fe27a3d5a02",
+    "vectors/zero__panel2__GSE90063_Nfkb1.npz": "830ead29b72db4b7775ec400d77b05502d8cc91694c6606f60423414dc37174e",
+    "vectors/zero__panel2__GSE90063_Rel.npz": "b4868df349dcbd473e2cb380d0ea57bccbb8f773d7a3c98451994993456c0280",
+    "vectors/zero__panel2__GSE90063_Stat1.npz": "e52d7079d2c93614882d63ff0d47eb8522f63966d0729392d8b871c466b37a1a",
+    "vectors/zero__panel3__GSE90063_Nfkb1.npz": "783ef37a495166f37e7c9d0704a5c17d5ebce7451aa21eae224fe8833b5dc538",
+    "vectors/zero__panel3__GSE90063_Spi1.npz": "72891ef910284d4919c2af0fde503a846b833d8a56d1052a058d544afe7da853",
+    "vectors/zero__panel3__GSE90063_Stat1.npz": "14b215aee010864d013ef34fe30f3d20239abca8cad8ee29e63bf58db4b93306",
+    "vectors/zero__panel4__GSE90063_Maff.npz": "8f603e411b81cccef425f60f0584084a8954ca853740cc0be4c7eb120abb9539",
+    "vectors/zero__panel4__GSE90063_Nfkb1.npz": "efc0d7f170216c66ccf321fdf0ecf3cdc3a4e64ce57d9d7b9b087342b4ed4889",
+    "vectors/zero__panel4__GSE90063_Stat1.npz": "5f4021e7a7fdf611241e7596cd5bdcff4535de9e6c6cf828a76464a5dd4123d6"
+  },
+  "freeze": "d0b7367a009ba0692f4c483423c4706177b7793dfefe2ac023a649f1787a7d37",
+  "n_records": 720,
+  "n_steps": 834738,
+  "n_trajectories": 288
+}

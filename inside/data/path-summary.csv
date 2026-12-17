@@ -1,0 +1,7 @@
+﻿section,mode,checkpoints,decoder_return,maximum_latent_error,maximum_when_decoder_zero,maximum_off_error,maximum_control_or_nonsingle_error,any_single_effect
+first,main,639,639,0.0,0.0,0.0,0.0,639
+confirm,main,639,639,0.0,0.0,0.0,0.0,639
+thinfirst,back,288,288,0.0,0.0,0.0,0.0,288
+thinfirst,head,288,288,0.0,0.0,0.0,0.0,288
+thinpath,back,144,144,0.0,0.0,0.0,0.0,144
+thinpath,head,144,144,0.0,0.0,0.0,0.0,144

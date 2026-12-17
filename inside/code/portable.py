@@ -48,7 +48,7 @@ def main():
     for k in ('upstream','input','out'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--start',type=Path,help='base run folder from this program')
     p.add_argument('--unit',required=True)
-    p.add_argument('--seed',type=int,choices=(42,314,2718,1905,1906,1907),required=True)
+    p.add_argument('--seed',type=int,choices=(42,314,2718,1905,1906,1907,51735,44345,37769),required=True)
     p.add_argument('--phase',choices=('base','joint','primary','legacy','former','control'),required=True)
     p.add_argument('--mode',choices=('main','head','back'),default='main')
     p.add_argument('--draw',type=int,choices=(0,1103,1217),default=0)
@@ -60,7 +60,13 @@ def main():
     assert (a.arm=='Base')==(a.phase=='base')
     assert a.phase not in ('legacy','former','primary') or (a.arm not in ('Base','Off','EqualGate'))
     assert a.phase!='control' or a.arm in ('Off','EqualGate')
-    assert a.phase!='joint' or (a.arm not in ('Base','Off') and a.mode=='main' and a.seed in (42,314,2718))
+    more=a.seed in (51735,44345,37769)
+    if more:
+        assert a.mode=='main' and a.phase in ('joint','base')
+        if a.stream is None:a.stream=0
+    if a.phase=='joint':
+        assert a.arm not in ('Base','Off') and (more or a.seed in (42,314,2718))
+        if a.mode!='main':assert a.arm in ('Flat','Permute','Decile','Null0','PathGate','EqualGate')
     assert a.phase not in ('legacy','former') or a.arm not in GATE
     if a.mode!='main':assert a.seed in (42,314,2718)
     if a.stream is None:

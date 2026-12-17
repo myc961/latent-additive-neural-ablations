@@ -6,7 +6,7 @@ import csv,gzip,math,argparse,statistics as st
 def validate(root,mode,cases):
     # Validate every recorded step, including step 0 and trajectory aliases.
     groups=defaultdict(list);curves={};end={}
-    first=int(mode=='first')
+    first=int(mode in ('first','confirm','thinfirst','thinpath'))
     for c in cases:
         if 'trace' not in c or len(c['trace'])!=24:continue
         if c['view']!=('selected'if mode=='retained'else 'active'):continue

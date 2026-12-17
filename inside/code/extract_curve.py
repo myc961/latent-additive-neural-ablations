@@ -20,6 +20,11 @@ def find(cases,mode,unit,seed,draw,phase,arm,view):
     return items[0]
 def choose(data,mode,unit,seed,draw,phase,arm):
     source='retained' if phase=='retained' else mode
+    if phase=='joint' and mode in ('head','back'):
+        source='thinpath'if arm in ('PathGate','EqualGate')else 'thinfirst'
+    if phase=='joint' and mode=='main' and seed in (51735,44345,37769):source='confirm'
+    if phase=='joint' and mode=='main' and seed in (42,314,2718):mode=source='first'
+    if mode=='first' and seed in (51735,44345,37769):source='confirm';mode='main'
     d=data/source
     cases=load(d/'cases.csv.gz')
     def one(stage,name,v='active'):
@@ -27,7 +32,7 @@ def choose(data,mode,unit,seed,draw,phase,arm):
     if phase=='retained':pairs=[one(phase,arm,'selected'),one(phase,arm,'old')]
     elif phase=='primary':pairs=[one(phase,arm),one('control','Off'+one(phase,arm)['cap'])]
     elif phase=='legacy':pairs=[one(phase,arm),one('history',arm)]
-    elif phase=='joint':pairs=[one(phase,arm),one('history','Base')]
+    elif phase=='joint':pairs=[one('control' if arm=='EqualGate' else phase,arm),one('history','Base')]
     elif phase=='label' and arm!='Base':pairs=[one(phase,arm),one('label','Base')]
     else:pairs=[one(phase,arm)]
     out=[]

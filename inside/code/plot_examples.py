@@ -81,7 +81,7 @@ def axis_loss(ax,x,y,step,col,mode,train=None):
     ax.scatter([step],[y[int(step-x[0])]],s=47,edgecolors='white',linewidths=.9,facecolor=col,zorder=4)
     ax.set_xlabel('Epoch' if mode=='first' else 'Fine-tuning step',labelpad=4,fontsize=10.5)
     ax.margins(y=.105)
-def render(y,phase,name,pair,out,mode,lim,preview=False):
+def render(y,phase,name,pair,out,mode,lim,preview=False,comparison=None):
     style()
     fig=plt.figure(figsize=(13.8,9.6),facecolor='white')
     def text(x,y,s,sz=11,col=NAVY,bold=False,**kw):
@@ -91,6 +91,7 @@ def render(y,phase,name,pair,out,mode,lim,preview=False):
     first=mode=='first'
     sub={'primary':'Added branch only','control':'Matched control','legacy':'Added branch + previous objective',
          'joint':'Branch trained from epoch 1','history':'Original backbone'}[phase]
+    if comparison:sub=comparison
     text(.027,.963,'LatentAdditive   /   '+alias(name),23,NAVY,True)
     text(.973,.962,sub,15,TEAL,True,ha='right')
     text(.028,.922,'GSE90063    ·    panel 1    ·    Stat3    ·    zero-shot    ·    355 held-out cells    ·    2,000 genes per plot',12.2,GRAY)
@@ -100,7 +101,7 @@ def render(y,phase,name,pair,out,mode,lim,preview=False):
         top=.853-.412*j;h=top-.290;idx=int(run['selected'])
         x,train,obj,val=t.T
         fig.add_artist(Rectangle((.027,top-.025),.946,.068,transform=fig.transFigure,color=BG,ec='none',zorder=-3))
-        text(.042,top+.008,'Seed '+run['seed'],14.5,NAVY,True)
+        text(.042,top+.008,run['name'] if comparison else 'Seed '+run['seed'],14.5,NAVY,True)
         for k,(lab,v) in enumerate(zip(['ATE-Pearson','ATE-R²','Top20 Pearson','Top20 R²','MAE'],m)):
             tx=[.202,.337,.480,.623,.744][k]
             text(tx,top+.023,lab,10.6,GRAY,ha='center')
@@ -135,7 +136,7 @@ def render(y,phase,name,pair,out,mode,lim,preview=False):
     c.set_ticklabels(['1','4','16','64','256']);c.ax.minorticks_off();c.ax.tick_params(labelsize=9,pad=1,length=2);c.outline.set_visible(False)
     text(.305,.041,'Diagonal = exact prediction.  Dots on curves mark the validation-selected checkpoint.',10.7,GRAY)
     text(.970,.041,'Raw curves',10.5,TEAL,True,ha='right')
-    fn=out/(phase+'-'+name+'.png')
+    fn=out/((name if comparison else phase+'-'+name)+'.png')
     fig.savefig(fn,dpi=148)
     if preview:fig.savefig(out/(phase+'-'+name+'-preview.png'),dpi=85)
     plt.close(fig)

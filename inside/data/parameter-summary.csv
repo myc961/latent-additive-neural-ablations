@@ -1,0 +1,7 @@
+﻿section,mode,selected,gene_encoder_all_tensors,gene_encoder_min_changed,pert_encoder_all_tensors,pert_encoder_min_changed,decoder_all_tensors,decoder_min_changed
+first,main,639,639,294174,639,37662,639,296142
+confirm,main,639,639,294175,639,37663,639,296143
+thinfirst,back,288,288,294175,288,37663,288,296143
+thinfirst,head,288,288,294175,288,37662,288,296143
+thinpath,back,144,144,294175,144,37663,144,296143
+thinpath,head,144,144,294175,144,37664,144,296143

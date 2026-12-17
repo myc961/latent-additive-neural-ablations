@@ -1,5 +1,7 @@
 # 组合细胞减少以后，内部模块有没有帮助
 
+[六种子联合训练](follow.md#score) · [同组合减量](volume.md)
+
 [首页](../README.md#ranking) · [原始三靶组](panels.md) · [只加分支的方案](data/plans/REDUCED.md) · [保留旧损失的方案](data/plans/RETAINED.md)
 
 只改变训练时各双靶、三靶组合可用的不同细胞数。保留原来的可见单靶、对照、验证集和目标单靶测试集。全程使用 GSE90063 零测，原训练量也没有使用隐藏的单靶答案。

@@ -1,6 +1,6 @@
 # PathGate80 · 路径门控 · 80 步
 
-[首页排名](../../README.md#ranking) · [原版图与公式](../design.md#gate) · [五项指标](../metrics.md) · [复算步骤](../reproduce.md) · [全部图](../plots.md)
+[首页排名](../../README.md#ranking) · [旧方法与新接法](../mapping.md) · [原版图与公式](../design.md#gate) · [五项指标](../metrics.md) · [复算步骤](../reproduce.md) · [全部图](../plots.md)
 
 ## 从哪里改来
 
@@ -87,6 +87,14 @@
 第一行和原版逐细胞训练配对。后三行和相同训练数据、相同预算的普通微调配对。保留损失的增量和对应原损失比较。没有匹配的旧损失则留空。从第一轮接入时，两个预算名称共用一项 PathGate，不重复计数。
 
 [第一轮接入的预测与训练曲线](../plots/first/joint-PathGate.png) · [三种子比较](../first.md) · [组合细胞减量](../small.md)
+
+## 从第一轮接入的追加复核
+
+**[六种子联合训练](../follow.md#score)**　从第一轮接入 PathGate，初始和追加批相对原版变化分别为 +0.017187、+0.008343。配对原版合并均分 0.676393，本项 0.689158（+0.012765）。有 6/6 个训练种子、10/12 个方向上升。[与同批原版的预测和曲线](../plots/confirm/main/PathGate.png)
+
+从第一轮训练时只有一种门控接法。与固定等权门控相比变化 +0.00031899。此项不按微调预算重复计算。
+
+**[同组合减量](../volume.md)**　固定初始 3 个训练种子。A 和 B 相对对应减量原版的变化为 +0.042396、+0.028314。[A 图](../plots/thinpath/head/PathGate.png) · [B 图](../plots/thinpath/back/PathGate.png)
 
 ## 定位原始训练记录
 
