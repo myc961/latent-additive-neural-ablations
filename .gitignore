@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+artifacts/
+reproduced/
+*.pt
+*.pth
+*.h5ad
+.env
+.DS_Store

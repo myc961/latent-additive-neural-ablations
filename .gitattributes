@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.xz binary
+*.gz binary
+*.npz binary
+*.png binary
+*.pdf binary
+# Keep the byte-level checksums of both generated CSV and raw exported tables.
+*.csv -text !eol whitespace=cr-at-eol

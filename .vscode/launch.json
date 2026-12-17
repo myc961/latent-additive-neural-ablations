@@ -1,0 +1,150 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "00 · 核验文件与划分",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--step",
+        "inputs"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "01 · 复算配对评分与汇总",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--step",
+        "scores"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "02 · 核验全部训练曲线",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--step",
+        "curves"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "03 · 核验示例基因向量",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--step",
+        "effects"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "04 · 导出 MLoRE 逐轮记录",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/trace.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "05 · 复画原版与两条支路",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/plot.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--select",
+        "x-All",
+        "x-MLoRE",
+        "x-Wukong"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "06 · 检查分支结构与梯度（需 PyTorch）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/training/smoke.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "07 · 执行完整复算",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+        "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+      },
+      "justMyCode": true
+    }
+  ]
+}

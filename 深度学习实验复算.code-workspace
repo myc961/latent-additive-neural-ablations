@@ -1,0 +1,10 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "LatentAdditive 深度学习实验复算  |  ${activeEditorShort}${separator}${appName}"
+  }
+}

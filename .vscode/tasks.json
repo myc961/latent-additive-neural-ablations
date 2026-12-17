@@ -1,0 +1,169 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "00 · 核验文件与划分",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/check.py",
+        "--step",
+        "inputs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "01 · 复算配对评分与汇总",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/check.py",
+        "--step",
+        "scores"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "02 · 核验全部训练曲线",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/check.py",
+        "--step",
+        "curves"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "03 · 核验示例基因向量",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/check.py",
+        "--step",
+        "effects"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "04 · 导出 MLoRE 逐轮记录",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/trace.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "05 · 复画原版与两条支路",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/plot.py",
+        "--select",
+        "x-All",
+        "x-MLoRE",
+        "x-Wukong"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "06 · 检查分支结构与梯度（需 PyTorch）",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/training/smoke.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "07 · 执行完整复算",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/check.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/.cache/matplotlib",
+          "XDG_CACHE_HOME": "${workspaceFolder}/.cache"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}
