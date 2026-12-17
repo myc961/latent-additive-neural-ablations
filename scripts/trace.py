@@ -9,9 +9,9 @@ from check import ROOT,D,items
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scope", default="x-main")
+    parser.add_argument("--scope", default="local-main")
     parser.add_argument("--unit", default="zero__panel1__GSE90063_Stat3")
-    parser.add_argument("--model", default="MLoRE")
+    parser.add_argument("--model", default="Base")
     parser.add_argument("--seed", default="42")
     parser.add_argument("--out", type=Path, default=ROOT/"reproduced"/"curves")
     opt = parser.parse_args()

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·微调](latent-additive.md#changes)　沿用重建目标微调，作为加入额外约束的对照。
+
 **组内 · 训练对照**　使用原版选定权重，按现有重建目标做 40 步更新。验证可选第 0 步。
 
 依据　[PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

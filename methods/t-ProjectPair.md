@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·梯度投影](latent-additive.md#changes)　调整冲突的重建梯度。原版的五步前向结构保持不变。
+
 **组内 · 方案**　当双靶的重建梯度与可见单靶方向冲突时，对冲突部分做投影，保留原验证规则。
 
 依据　[PCGrad · NeurIPS 2020](https://arxiv.org/abs/2001.06782) 的单向适配。这项是本地改动，所列文献提供相关设计背景。

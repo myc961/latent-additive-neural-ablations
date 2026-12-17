@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·组合约束](latent-additive.md#changes)　比较单靶、双靶或三靶之间的关系，改变互补配对或阶数约束。
+
 **组内 · 方案**　约束单靶、双靶与三靶预测均值之间的二阶差。
 
 依据　本地互补结构训练损失 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

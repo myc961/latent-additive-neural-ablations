@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·方向或幅度](latent-additive.md#changes)　改变方向证据、权重或预测幅度限制。前向结构不变。
+
 **组内 · 方案**　同时施加方向和弱证据限制。
 
 依据　本地方向约束 · [Urbut 等](https://www.nature.com/articles/s41588-018-0268-8) 为相关工作。这项是本地改动，所列文献提供相关设计背景。

@@ -16,7 +16,7 @@ mpl.rcParams.update({'font.family':'DejaVu Sans','text.color':INK,'axes.labelcol
     'savefig.facecolor':'white','path.simplify':False})
 def ident(r):
     sc=r['scope']
-    prefix={'local-main':'t','local-label':'label','local-val':'sel','x-main':'x'}[sc]
+    prefix={'local-main':'t','local-label':'label','local-val':'sel'}[sc]
     return prefix+'-'+r['model']
 def tick(ax,which=4):
     ax.tick_params(length=2.8,labelsize=8.6,pad=4)
@@ -30,7 +30,7 @@ def plot_case(row,y,p,log,test_count,filename,width=None,vmax=None):
     a,b,c,d,e=metric(y,p)
     for k,val in zip(MET,[a,b,c,d,e]):compare(row[k],val,k,1e-8)
     stage=log['kind'];label={'fit':'Model training','fine':'Fine-tuning','aux':'Auxiliary model','gate':'Gate training','selection':'Checkpoint selection'}[stage]
-    name=row['model'];group={'local-main':'Within triplet','local-label':'Covariates','local-val':'Selection rule','x-main':'Expanded panel'}[row['scope']]
+    name=row['model'];group={'local-main':'Within triplet','local-label':'Covariates','local-val':'Selection rule'}[row['scope']]
     step='Epoch' if stage in ('fit','aux') else 'Update'
     z=np.array(log['val'],float);x=np.arange(len(z))+log['first']
     tr=np.array(log['train'],float);mark=log['best'];v=z[mark-log['first']]
@@ -89,12 +89,12 @@ def main():
     parser=ArgumentParser()
     parser.add_argument('--dataset',choices=['GSE90063','GSE211862'],default='GSE90063')
     parser.add_argument('--budget',choices=['zero','full'],default='zero')
-    parser.add_argument('--select',nargs='*',help='Examples: x-Wukong x-MLoRE t-Fix')
+    parser.add_argument('--select',nargs='*',help='Examples: t-Base t-G80-NoTeacher t-G80H-NoTeacher')
     parser.add_argument('--out',type=Path,default=ROOT/'reproduced')
     parser.add_argument('--skip-existing',action='store_true')
     args=parser.parse_args()
     unit=f"{args.budget}__panel1__{args.dataset}_" + ('Stat3' if args.dataset=='GSE90063' else 'Ascl1')
-    keys=('local-main','local-label','local-val','x-main')
+    keys=('local-main','local-label','local-val')
     a=[r for r in items('runs.csv.gz')if r['unit']==unit and r['seed']=='42'and r['scope']in keys]
     test_count=next(x['target_test']for x in items('triplets.csv')if x['unit']==unit)
     with np.load(D/'examples'/(unit+'.npz'),allow_pickle=False) as v:

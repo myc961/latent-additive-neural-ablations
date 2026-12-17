@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·一致性](latent-additive.md#changes)　训练时用组合背景约束预测，CD 另加入共同效应与靶点差异的分离约束。
+
 **组内 · 历史对照**　复用先前的一致性与共同效应分离组合，列作周二实验的历史锚点。
 
 依据　[PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html) 的历史本地改动。这项是本地改动，所列文献提供相关设计背景。

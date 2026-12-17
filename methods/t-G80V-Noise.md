@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[⑤后 验证定权](latent-additive.md#changes)　依据可见验证数据选择原版与门控预测的混合权重。
+
 **组内 · 输出复查**　只向门控器提供四种观测候选的均值不确定性。训练门控 80 步，由可见验证数据给出与原版的混合系数。
 
 依据　[条件神经过程 · ICML 2018](https://proceedings.mlr.press/v80/garnelo18a.html) 提供从可见样本构建练习的类比。这项是本地改动，所列文献提供相关设计背景。

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[⑤后 辅助融合](latent-additive.md#changes)　保留原版三次预测的均值，加入辅助网络估计的靶点间差异。
+
 **组内 · 方案**　额外拟合一个只见对照与组合的网络。保留主干三个预测的均值，替换为辅助网络给出的中心化差异。基因面板仍沿用原折。
 
 依据　本地辅助任务 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

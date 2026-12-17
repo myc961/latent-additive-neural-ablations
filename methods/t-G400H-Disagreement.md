@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[⑤后 等权融合](latent-additive.md#changes)　将原版预测效应与门控网络预测效应各取一半。原版编码、相加与解码结构保持不变。
+
 **组内 · 门控消融**　只使用候选相对组合辅助网络的偏离。从首段验证选点恢复权重，重置优化器后再训练 400 步，将门控预测与原版等权混合。
 
 依据　[条件神经过程 · ICML 2018](https://proceedings.mlr.press/v80/garnelo18a.html) 提供从可见样本构建练习的类比。这项是本地改动，所列文献提供相关设计背景。

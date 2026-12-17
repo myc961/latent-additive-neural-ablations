@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[验证选轮](latent-additive.md#changes)　使用原有训练过程，改变可见验证数据的评分方式，用于选择训练轮次。
+
 **验证选轮 · 验证诊断**　按所有可见非对照条件的均方误差选轮。复用 Null0 的同一微调轨迹。
 
 依据　本地选轮诊断 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

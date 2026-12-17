@@ -41,6 +41,7 @@ def blocks(a,which):
     keys=sorted({r[which] for r in a})
     return {key:fmean(float(r['delta'])for r in a if r[which]==key)for key in keys}
 def paired(rows):
+    assert all(r['scope'].startswith(('local-', 'sub-')) for r in rows)
     store={kfold(r):r for r in rows}
     totals=defaultdict(list)
     assert len(store)==len(rows)
@@ -67,7 +68,7 @@ def paired(rows):
             if t=='seed':
                 compare(stdev(v.values()),s['delta_sd_seeds'],key)
             if t=='unit':
-                assert len(v)==(18 if key[0]=='x-extra'else 12)
+                assert len(v)==12
                 assert len(set(Counter(r[t]for r in a).values()))==1
                 compare(fmean(v.values()),s['delta'],key)
                 for name,agg in [('best',max),('worst',min)]:
@@ -78,69 +79,30 @@ def paired(rows):
     assert sum(int(t['included'])for t in audit)==len(rows)
     assert all(int(t['scored'])-int(t['overlap'])==int(t['included']) for t in audit)
     print(f"Paired records {len(rows):,}. Summaries {sum(1 for _ in items('summary.csv')):,}.")
-def contrasts(rows,kind='ablation'):
-    """Recompute all paired branch comparisons from individual evaluations, including controls."""
-    folder=D/kind
-    if not (folder/"paired.csv").is_file():
-        return
-    groups={"g9zero":"x-main","g9alllow":"x-quarter","g9cap":"x-cap"}
-    if kind=='features':del groups["g9cap"]
-    n=0
-    registry=set()
-    for g,scope in groups.items():
-        curr=[r for r in rows if r["scope"]==scope and r["dataset"]=="GSE90063" and r["budget"]=="zero"]
-        stats={}
-        inputs=defaultdict(dict)
-        for r in curr:
-            idx=tuple(r[k] for k in ("unit","target","panel","seed","draw"))
-            assert idx not in inputs[r["model"]]
-            inputs[r["model"]][idx]=r
-        ref=inputs["All"]
-        assert len(ref)==36
-        for v in items(kind+"/summary.csv"):
-            if v["group"]!=g:continue
-            k=v["model"]
-            assert set(inputs[k])==set(ref)
-            for j in ref:
-                assert inputs[k][j]["yhash"]==ref[j]["yhash"]
-            m={field:fmean(float(r[field]) for r in inputs[k].values()) for field in MET}
-            for field in MET:
-                compare(m[field],v[field],(g,k,field))
-            assert k not in stats
-            stats[k]=m
-        assert len(stats)==(12 if kind=='ablation' else 6)
-        perm=["VecPerm1","VecPerm2","VecPerm3"]
-        for p in items(kind+"/paired.csv"):
-            if p["group"]!=g:continue
-            k=p["model"]
-            ctl=p["reference"]
-            base=perm if ctl=="PermMean" else [ctl]
-            assert (g,k,ctl) not in registry
-            registry.add((g,k,ctl))
-            for field in MET:
-                delta={idx:float(inputs[k][idx][field])-fmean(float(inputs[b][idx][field]) for b in base) for idx in ref}
-                compare(fmean(delta.values()),p[field],(g,k,ctl,field))
-                if field!="ate_pearson":continue
-                assert sum(t>0 for t in delta.values())==int(p["fit_wins"])
-                for col,sub in enumerate(["direction","target","panel","seed"]):
-                    vals=defaultdict(list)
-                    for idx,x in delta.items():
-                        vals[idx[col]].append(x)
-                    v={s:fmean(x) for s,x in vals.items()}
-                    assert len(v)==[12,6,4,3][col]
-                    assert sum(t>0 for t in v.values())==int(p[sub+"_wins"])
-                    if sub=="seed":
-                        for seed,diff in v.items():compare(diff,p["seed"+seed],(g,k,ctl,seed))
-                        compare(stdev(v.values()),p["sd_seed"],(g,k,ctl,"sd"))
-                    elif sub=="target":
-                        compare(fmean(v.values()),p["equal_six"],(g,k,ctl,"six"))
-                        compare(fmean(t for j,t in delta.items() if j[1]!="Spi1"),p["exclude_Spi1"],(g,k,ctl,"Spi1"))
-                    elif sub=="direction":
-                        compare(min(v.values()),p["weakest_direction_value"],(g,k,ctl,"min"))
-                        compare(max(v.values()),p["strongest_direction_value"],(g,k,ctl,"max"))
-                n+=1
-    assert n==len(registry)==(45 if kind=='ablation' else 18)
-    print(f"Checked {n} {kind} comparisons, including equal-target and leave-Spi1-out diagnostics.")
+def ranking():
+    scores={(r["scope"],r["model"]):r for r in items("summary.csv")
+            if r["dataset"]=="GSE90063" and r["budget"]=="zero"
+            and r["scope"] in ("local-main","local-label")}
+    ranked=list(items("ranking.csv"))
+    names=[(r["scope"],r["code"])for r in ranked]
+    assert len(set(names))==len(names)==97
+    assert set(names)<=scores.keys()
+    labels={r["method"]:r["change_location"] for r in items("locations.csv")}
+    assert len(labels)==123 and all(labels.values())
+    last=math.inf
+    for pos,q in enumerate(ranked,1):
+        assert int(q["position"])==pos
+        assert q["change_location"]==labels[q["original_file"]]
+        assert (ROOT/"methods"/(q["original_file"]+".md")).is_file()
+        row=scores[q["scope"],q["code"]]
+        assert q["seeds"]==row["n_seed"]
+        assert q["directions"]==row["wins_dir"]+"/"+row["n_dir"],q["code"]
+        now=float(row["ate_pearson"])
+        assert now<=last
+        last=now
+        for name,key in [("ate_pearson","ate_pearson"),("reference","ref_pearson"),("change","delta")]:
+            compare(q[name],row[key],(q["code"],name),5.01e-7)
+    print(f"Ranking and reference pairs verified for {len(ranked)} rows.")
 
 def histories(rows):
     wanted=defaultdict(set)
@@ -192,14 +154,22 @@ def vectorchecks(rows,folder=None):
         else:
             f=(folder if full else D/'examples')/(u+'.npz')
             raw=f.read_bytes()
-        if full:assert hashlib.sha256(raw).hexdigest()==fact['sha256'],u
+        if full:
+            assert len(raw)==int(fact['archive_bytes'])
+            assert hashlib.sha256(raw).hexdigest()==fact['archive_sha256'],u
         with np.load(io.BytesIO(raw),allow_pickle=False)as a:
             y=a['y'];keys=a['key'].tolist();matrix=a['p']
             assert len(set(a['genes'].tolist()))==2000
-            assert len(keys)==len(matrix)==len(set(keys))==int(fact['n_vectors'if full else 'example_vectors'])
+            assert len(keys)==len(matrix)==len(set(keys))
+            if full:
+                # Versioned archives also include other studies. Only score the current manifest.
+                assert set(refs[u]) <= set(keys)
+            else:
+                assert len(keys)==int(fact['example_vectors'])
             hy=hashlib.sha256(y.tobytes()).hexdigest()
             for k,p in zip(keys,matrix):
                 assert hashlib.sha256(p.tobytes()).hexdigest()==k
+                if full and k not in refs[u]:continue
                 w=metric(y,p);count+=1
                 assert k in refs[u]
                 for r in refs[u][k]:
@@ -221,11 +191,7 @@ def integrity():
     for x in items('triplets.csv'):
         assert int(x['train_val_test_overlap'])==0 and int(x['gene_count'])==2000
         if x['budget']=='zero':assert int(x['target_train'])==int(x['target_val'])==0
-    for x in items('expanded.csv'):
-        assert int(x['target_train'])==int(x['target_val'])==int(x['overlap'])==0
-    if (D/'sensitivity.csv').is_file():
-        a=list(items('sensitivity.csv'));assert len(a)==108
-        assert all(int(x['n_hidden_train'])==int(x['n_hidden_val'])==0 for x in a)
+    assert {x['unit'] for x in items('triplets.csv')}=={x['unit'] for x in items('effect-index.csv')}
 def direct_checks(rows):
     """Verify all specific comparator counts, distinct from wins over the common backbone."""
     if not (D/'matched-controls.csv').is_file():return
@@ -239,7 +205,7 @@ def direct_checks(rows):
         sc,code,ctrl=(row[k] for k in ['scope','model','reference'])
         assert (sc,code,ctrl) not in verified
         left=groups[sc,code]
-        right=[groups[sc,t]for t in (('VecPerm1','VecPerm2','VecPerm3')if ctrl=='VecMean'else (ctrl,))]
+        right=[groups[sc,ctrl]]
         assert all(set(a)==set(left) for a in right) and len(left)==int(row['n'])
         dif={}
         for i,v in left.items():
@@ -267,8 +233,7 @@ def main():
     rows=list(items('runs.csv.gz'))
     if args.step in ('all','scores'):
         paired(rows)
-        contrasts(rows)
-        contrasts(rows,'features')
+        ranking()
         direct_checks(rows)
     if args.step in ('all','curves'):histories(rows)
     if args.step in ('all','effects'):vectorchecks(rows,args.effects)

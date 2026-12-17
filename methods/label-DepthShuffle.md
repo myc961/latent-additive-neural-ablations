@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[①＋③ 协变量](latent-additive.md#changes)　增加对照测序深度输入，映射到 32 维后与两路特征相加。在训练时打乱对应关系。
+
 **额外标签 · 负对照**　在同批对照间重新排列深度协变量。
 
 依据　协变量负对照 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

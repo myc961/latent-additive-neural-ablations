@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·差值约束](latent-additive.md#changes)　对目标与搭档的预测差施加约束。不同设置改变参照、差值方向或权重。
+
 **组内 · 负对照**　参照取原版对 A 的起始预测。保留校正系数并反向使用差分。微调时搭档预测也可移动。
 
 依据　本地参照消融 · [Das 与 Sanghavi · ICML 2023](https://proceedings.mlr.press/v202/das23d.html) 为相关工作。这项是本地改动，所列文献提供相关设计背景。

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[①＋③ 协变量](latent-additive.md#changes)　增加引导编号输入，映射到 32 维后与两路特征相加。验证和测试时该输入为零。
+
 **额外标签 · 方案**　用组内中心化的引导编号作辅助输入，验证和测试将该输入置零。只在 GSE90063 有相应记录。
 
 依据　本地协变量设计 · [Dixit 等 · Cell 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5181115/)。这项是本地改动，所列文献提供相关设计背景。

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·差值约束](latent-additive.md#changes)　对目标与搭档的预测差施加约束。不同设置改变参照、差值方向或权重。
+
 **组内 · 训练对照**　以历史信噪比系数缩小目标差分。
 
 依据　本地替换路径实验 · [Systema](https://www.nature.com/articles/s41587-025-02777-8) 为共同效应背景。这项是本地改动，所列文献提供相关设计背景。

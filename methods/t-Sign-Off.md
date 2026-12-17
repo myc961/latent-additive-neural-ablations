@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·微调](latent-additive.md#changes)　沿用重建目标微调，作为加入额外约束的对照。
+
 **组内 · 训练对照**　不添加方向监督。
 
 依据　本地方向约束 · [Urbut 等](https://www.nature.com/articles/s41588-018-0268-8) 为相关工作。这项是本地改动，所列文献提供相关设计背景。

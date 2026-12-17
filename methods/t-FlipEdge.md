@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·换靶约束](latent-additive.md#changes)　约束不同靶点的预测差。对照改变差值、可靠性或权重，EdgeID 同时约束方向。
+
 **组内 · 负对照**　将换靶差分取反。
 
 依据　本地三项训练损失的诊断 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[原版参照](latent-additive.md#changes)　保留①至⑤。组内主表用六个种子，标签实验从中取三个配对种子。
+
 **组内 · 原版**　每次仅在当前三靶可见条件内训练。以同批训练对照为表达起点，三位扰动编码加到细胞潜在表示后再解码。
 
 依据　[PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。

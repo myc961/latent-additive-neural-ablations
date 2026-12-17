@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[训练·参照约束](latent-additive.md#changes)　在训练时约束预测效应与指定参照的距离。约束对象、强度或参照由对照设置决定。
+
 **组内 · 训练改动**　按训练表达分成十组，每组单独估计惩罚权重。
 
 依据　本地逐基因训练对照 · [PerturBench · NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)。这项是本地改动，所列文献提供相关设计背景。

@@ -78,7 +78,7 @@
       "justMyCode": true
     },
     {
-      "name": "04 · 导出 MLoRE 逐轮记录",
+      "name": "04 · 导出组内原版逐轮记录",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/scripts/trace.py",
@@ -94,7 +94,7 @@
       "justMyCode": true
     },
     {
-      "name": "05 · 复画原版与两条支路",
+      "name": "05 · 复画组内原版、独立门控与等权融合",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/scripts/plot.py",
@@ -102,9 +102,9 @@
       "cwd": "${workspaceFolder}",
       "args": [
         "--select",
-        "x-All",
-        "x-MLoRE",
-        "x-Wukong"
+        "t-Base",
+        "t-G80-NoTeacher",
+        "t-G80H-NoTeacher"
       ],
       "env": {
         "PYTHONUTF8": "1",

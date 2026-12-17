@@ -2,6 +2,8 @@
 
 [合并总表](../README.md#ranking) · [指标与划分](../protocol/README.md) · [按方法看图](../gallery/README.md) · [复算](../training/README.md)
 
+**改动位置**　[独立门控](latent-additive.md#changes)　由门控网络直接给出效应估计，不混入原版的预测。
+
 **组内 · 门控消融**　输入特征全置零，学习一组共享融合权重。训练门控 80 步，单独输出门控预测。
 
 依据　[条件神经过程 · ICML 2018](https://proceedings.mlr.press/v80/garnelo18a.html) 提供从可见样本构建练习的类比。这项是本地改动，所列文献提供相关设计背景。
