@@ -1,49 +1,129 @@
 # LatentAdditive · GSE90063 单靶零测
 
-[20 项总表](#ranking) · [旧方法逐项对照](inside/mapping.md) · [六种子联合训练](inside/follow.md#score) · [同组合减量](inside/volume.md) · [从第一轮接入](inside/first.md) · [少细胞复核](inside/small.md) · [预测与损失曲线](inside/plots.md) · [原版与新增模块](#backbone) · [五项指标](inside/metrics.md) · [训练与划分](inside/protocol.md) · [代码与复算](inside/reproduce.md) · [改造前的固定版本](https://github.com/myc961/latent-additive-neural-ablations/tree/9e96495e6906b113d3de3482a1909469ef82bc25)
+[合并评分与取舍](#ranking) · [Wukong](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Wukong.md) · [MLoRE](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-MLoRE.md) · [前 20 项改造](inside/mapping.md) · [联合训练](inside/follow.md#score) · [完整指标](inside/metrics.md) · [预测与损失曲线](inside/plots.md) · [原版流程图](#backbone) · [复算](inside/reproduce.md)
 
+<a id="labels"></a>
+<a id="retained-inputs"></a>
 <a id="ranking"></a>
 
-## 20 项主干改造 · GSE90063 零测 · ATE-Pearson
+## GSE90063 零测 · 合并评分与取舍
 
-**从第一轮一起训练**　[Flat](inside/methods/Flat.md#joint-result) 在初始三种子下相对原版变化 +0.020193，追加三种子下变化 +0.010466。合并六种子后，原版 **0.676393**，Flat **0.691722**（+0.015330），6/6 个种子和 10/12 个方向上升。按合并均分，最高项为 Flat（0.691722）。[19 种接法与等权门控、原版](inside/follow.md#score) · [五项指标](inside/follow.md#all)
+**① 对照与扰动输入 → ② 两个 MLP 提取特征 → ③ 逐维相加 → ④ 原 MLP 解码 → ⑤ 扰动后基因表达**。⑥ 表示训练时额外计算的损失。
+
+按 **ATE-Pearson** 从高到低排列。🟦 组内　🟩 扩展　🟨 标签。每行对 4 组三靶的 12 个方向等权平均。差值和上涨方向均对应该行的同组原版，按未取整值计算。微调行的差值包含继续训练和所用约束的影响，最后一列列出相同训练条件下加模块的增量。点击方法名查看对应实验。
+
+| 方法或对照 | 改动位置 | 范围 × 种子 | ATE-Pearson ↑ | 同组原版 | 差值 | 上涨方向 | 取舍与理由 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 🟦 [ByBatch · 模块＋约束](inside/methods/ByBatch.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.715765 | 0.674956 | +0.040809 | 12/12 | **微调** · 较同损失对照 +0.000786 |
+| 🟦 [Always · 模块＋约束](inside/methods/Always.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.715158 | 0.674956 | +0.040202 | 12/12 | **微调** · 较同损失对照 +0.001101 |
+| 🟦 [Flat · 模块＋约束](inside/methods/Flat.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714817 | 0.674956 | +0.039861 | 12/12 | **微调** · 较同损失对照 +0.000932 |
+| 🟦 [Support · 模块＋约束](inside/methods/Support.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714808 | 0.674956 | +0.039852 | 12/12 | **微调** · 较同损失对照 +0.000873 |
+| 🟦 [Permute · 模块＋约束](inside/methods/Permute.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714804 | 0.674956 | +0.039848 | 12/12 | **微调** · 较同损失对照 +0.000944 |
+| 🟦 [NullFlip · 模块＋约束](inside/methods/NullFlip.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714768 | 0.674956 | +0.039812 | 12/12 | **微调** · 较同损失对照 +0.000305 |
+| 🟦 [Random · 模块＋约束](inside/methods/Random.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714722 | 0.674956 | +0.039766 | 12/12 | **微调** · 较同损失对照 +0.000909 |
+| 🟦 [Precision · 模块＋约束](inside/methods/Precision.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714711 | 0.674956 | +0.039755 | 12/12 | **微调** · 较同损失对照 +0.000081 |
+| 🟦 [LeaveOne · 模块＋约束](inside/methods/LeaveOne.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714687 | 0.674956 | +0.039732 | 12/12 | **微调** · 较同损失对照 +0.000829 |
+| 🟦 [Decile · 模块＋约束](inside/methods/Decile.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714684 | 0.674956 | +0.039728 | 12/12 | **微调** · 较同损失对照 +0.000833 |
+| 🟦 [Null0 · 模块＋约束](inside/methods/Null0.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714514 | 0.674956 | +0.039558 | 12/12 | **微调** · 较同损失对照 +0.000299 |
+| 🟦 [Individual · 模块＋约束](inside/methods/Individual.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714490 | 0.674956 | +0.039535 | 12/12 | **微调** · 较同损失对照 −0.000057 |
+| 🟦 [NullFix · 模块＋约束](inside/methods/NullFix.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.714361 | 0.674956 | +0.039406 | 12/12 | **微调** · 较同损失对照 +0.000347 |
+| 🟦 [Half · 模块＋约束](inside/methods/Half.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.711346 | 0.674956 | +0.036390 | 12/12 | **微调** · 较同损失对照 +0.000050 |
+| 🟦 [NullPath · 模块＋约束](inside/methods/NullPath.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.710730 | 0.674956 | +0.035774 | 12/12 | **微调** · 较同损失对照 +0.000435 |
+| 🟦 [Flip · 模块＋约束](inside/methods/Flip.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.710714 | 0.674956 | +0.035758 | 12/12 | **微调** · 较同损失对照 +0.000586 |
+| 🟦 [Tie · 模块＋约束](inside/methods/Tie.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.710281 | 0.674956 | +0.035325 | 12/12 | **微调** · 较同损失对照 +0.000589 |
+| 🟦 [Swap · 模块＋约束](inside/methods/Swap.md#tuning) | ②→③，⑥ 损失 | 组内微调 ×6 | 0.710271 | 0.674956 | +0.035315 | 12/12 | **微调** · 较同损失对照 +0.000589 |
+| 🟩 [FMBPerm · 交互成员错位](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-FMBPerm.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.705709 | 0.701750 | +0.003958 | 7/12 | **负对照** · 对 Wukong +0.000635，检验对应关系 |
+| 🟩 [VecPerm2 · 向量错位 2](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-VecPerm2.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.705363 | 0.701750 | +0.003612 | 8/12 | **负对照** · 对 Vector +0.003234，检验对应关系 |
+| 🟩 [Wukong · 成对内积](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Wukong.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.705074 | 0.701750 | +0.003323 | 8/12 | **保留观察** · 对 FMBPerm -0.000635，配对贡献未证实 |
+| 🟩 [MLoRE · 低秩专家](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-MLoRE.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.704004 | 0.701750 | +0.002254 | 7/12 | **保留观察** · 较原版 2/3 个种子提升 |
+| 🟩 [Wide · 共享向量扩宽](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Wide.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.703778 | 0.701750 | +0.002028 | 6/12 | **消融对照** · 对 Vector +0.001650 |
+| 🟩 [CDS · 双路注意力](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-CDS.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.703418 | 0.701750 | +0.001668 | 4/12 | **保留观察** · 较原版 2/3 个种子提升，R² 下降 |
+| 🟩 [Self · 仅自环](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Self.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.702567 | 0.701750 | +0.000816 | 5/12 | **消融对照** · 对 DCDA +0.002715 |
+| 🟩 [VecPerm1 · 向量错位 1](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-VecPerm1.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.702429 | 0.701750 | +0.000678 | 7/12 | **负对照** · 对 Vector +0.000300，检验对应关系 |
+| 🟩 [PrePR · 对照图注意力](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PrePR.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.702172 | 0.701750 | +0.000422 | 6/12 | **保留观察** · 1/3 种子上涨，方向或种子未过半 |
+| 🟩 [Vector · Wukong 共享向量](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Vector.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.702128 | 0.701750 | +0.000378 | 6/12 | **保留观察** · 对 Wukong -0.002945，对三次错位均分 -0.000374 |
+| 🟩 [All · 原版 LatentAdditive](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-All.md) | 原版 | 扩展 ×3 | 0.701750 | 0.701750 | — | — | **参照** · 扩展标签，全部可见条件 |
+| 🟩 [Member · 只用成员和](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Member.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.701401 | 0.701750 | −0.000349 | 6/12 | **消融对照** · 对 MLoRE -0.002603 |
+| 🟩 [PairDiff · 仅用差值](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PairDiff.md) | ② 表达 MLP 首层 | 扩展 ×3 | 0.701380 | 0.701750 | −0.000370 | 5/12 | **消融对照** · 对 PairComplex +0.002468，检验输入或投影结构 |
+| 🟩 [Fixed · 固定混合](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Fixed.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.701355 | 0.701750 | −0.000395 | 5/12 | **消融对照** · 对 Count +0.002897 |
+| 🟩 [Shuffle · 图成员错位](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Shuffle.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.701210 | 0.701750 | −0.000541 | 7/12 | **负对照** · 对 DCDA +0.001358，检验对应关系 |
+| 🟩 [PairFree · 自由实值投影](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PairFree.md) | ② 表达 MLP 首层 | 扩展 ×3 | 0.701046 | 0.701750 | −0.000704 | 5/12 | **消融对照** · 只减组合时较原版 +0.004742，3/3 个种子上涨，参数更多 |
+| 🟩 [TabM · 共享集成](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-TabM.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.700881 | 0.701750 | −0.000870 | 6/12 | **暂缓** · 均值未升，组3 Stat1 +0.008649 |
+| 🟩 [PairFlip · 随机交换两侧](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PairFlip.md) | ② 表达 MLP 首层 | 扩展 ×3 | 0.700449 | 0.701750 | −0.001302 | 6/12 | **负对照** · 对 PairComplex +0.001536，检验对应关系 |
+| 🟩 [PairSym · 对称实值投影](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PairSym.md) | ② 表达 MLP 首层 | 扩展 ×3 | 0.700028 | 0.701750 | −0.001722 | 5/12 | **消融对照** · 对 PairComplex +0.001115，检验输入或投影结构 |
+| 🟩 [HeadAttn · 高频组合注意力](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-HeadAttn.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.699946 | 0.701750 | −0.001804 | 5/12 | **暂缓** · 均值未升，组3 Spi1 +0.030722 |
+| 🟩 [MHKRP · 多头乘积](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-MHKRP.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.699944 | 0.701750 | −0.001806 | 7/12 | **暂缓** · 均值未升，组3 Nfkb1 +0.013520 |
+| 🟩 [DCDA · 组合图](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-DCDA.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.699852 | 0.701750 | −0.001899 | 5/12 | **暂缓** · 均值下降且低于仅自环，R² +0.007300 |
+| 🟩 [VecPerm3 · 向量错位 3](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-VecPerm3.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.699716 | 0.701750 | −0.002034 | 5/12 | **负对照** · 对 Vector -0.002412，检验对应关系 |
+| 🟩 [CODEX · 共享干预网络](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-CODEX.md) | ② 两路交互，③ 前 | 扩展 ×3 | 0.699267 | 0.701750 | −0.002483 | 5/12 | **暂缓** · 均值未升，组3 Spi1 +0.013254 |
+| 🟩 [FCNLCN · 线性交叉](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-FCNLCN.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.699107 | 0.701750 | −0.002644 | 4/12 | **暂缓** · 均值未升，组1 Nfkb1 +0.014670 |
+| 🟩 [PairComplex · 复值共享投影](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-PairComplex.md) | ② 表达 MLP 首层 | 扩展 ×3 | 0.698913 | 0.701750 | −0.002838 | 5/12 | **暂缓** · 常规低于原版和等参对照，保留组合减量结果 +0.001879 |
+| 🟩 [Count · MLoRE 按细胞数调权](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Count.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.698458 | 0.701750 | −0.003293 | 5/12 | **暂缓** · 对 MLoRE -0.005546，对 Fixed -0.002897 |
+| 🟩 [KAN · 样条残差](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-KAN.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.698286 | 0.701750 | −0.003464 | 4/12 | **暂缓** · 均值未升，组3 Spi1 +0.015651 |
+| 🟩 [QuANN · 广义平均](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-QuANN.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.698102 | 0.701750 | −0.003648 | 5/12 | **暂缓** · 均值未升，组3 Spi1 +0.012221 |
+| 🟩 [QPool · 分位数池化](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-QPool.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.696910 | 0.701750 | −0.004841 | 7/12 | **暂缓** · 均值未升，R² +0.027596，保留局部结果 |
+| 🟦 [Flat · 联合训练](inside/methods/Flat.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.691722 | 0.676393 | +0.015330 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Permute · 联合训练](inside/methods/Permute.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.690797 | 0.676393 | +0.014405 | 10/12 | **对照** · 6/6 个种子上涨 |
+| 🟦 [Individual · 联合训练](inside/methods/Individual.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.690167 | 0.676393 | +0.013775 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [LeaveOne · 联合训练](inside/methods/LeaveOne.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689706 | 0.676393 | +0.013314 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Random · 联合训练](inside/methods/Random.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689481 | 0.676393 | +0.013089 | 10/12 | **对照** · 6/6 个种子上涨 |
+| 🟦 [Always · 联合训练](inside/methods/Always.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689372 | 0.676393 | +0.012980 | 9/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Precision · 联合训练](inside/methods/Precision.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689346 | 0.676393 | +0.012953 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Support · 联合训练](inside/methods/Support.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689346 | 0.676393 | +0.012953 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [PathGate · 联合训练](inside/methods/PathGate80.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.689158 | 0.676393 | +0.012765 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [EqualGate · 联合训练](inside/follow.md#score) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.688839 | 0.676393 | +0.012446 | 9/12 | **对照** · 6/6 个种子上涨 |
+| 🟦 [ByBatch · 联合训练](inside/methods/ByBatch.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.688738 | 0.676393 | +0.012345 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Decile · 联合训练](inside/methods/Decile.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.688702 | 0.676393 | +0.012310 | 11/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Null0 · 联合训练](inside/methods/Null0.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.688634 | 0.676393 | +0.012241 | 10/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [Half · 联合训练](inside/methods/Half.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.688545 | 0.676393 | +0.012152 | 10/12 | **保留观察** · 5/6 个种子上涨 |
+| 🟦 [NullFlip · 联合训练](inside/methods/NullFlip.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.686967 | 0.676393 | +0.010575 | 9/12 | **保留观察** · 6/6 个种子上涨 |
+| 🟦 [NullFix · 联合训练](inside/methods/NullFix.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.686765 | 0.676393 | +0.010372 | 10/12 | **保留观察** · 5/6 个种子上涨 |
+| 🟦 [普通微调](inside/metrics.md) | 仅更新原参数 | 组内微调 ×6 | 0.679870 | 0.674956 | +0.004915 | 10/12 | **对照** · 同预算，不加分支 |
+| 🟦 [Half · 只加模块](inside/methods/Half.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679826 | 0.674956 | +0.004870 | 10/12 | **微调** · 较普通微调 −0.000044 |
+| 🟦 [NullPath · 只加模块](inside/methods/NullPath.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679809 | 0.674956 | +0.004853 | 10/12 | **微调** · 较普通微调 −0.000062 |
+| 🟦 [Flip · 只加模块](inside/methods/Flip.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679796 | 0.674956 | +0.004840 | 10/12 | **微调** · 较普通微调 −0.000075 |
+| 🟦 [Tie · 只加模块](inside/methods/Tie.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679796 | 0.674956 | +0.004840 | 10/12 | **微调** · 较普通微调 −0.000075 |
+| 🟦 [Swap · 只加模块](inside/methods/Swap.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679796 | 0.674956 | +0.004840 | 10/12 | **微调** · 较普通微调 −0.000075 |
+| 🟦 [ByBatch · 只加模块](inside/methods/ByBatch.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679776 | 0.674956 | +0.004820 | 10/12 | **微调** · 较普通微调 −0.000094 |
+| 🟦 [Support · 只加模块](inside/methods/Support.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679776 | 0.674956 | +0.004820 | 10/12 | **微调** · 较普通微调 −0.000095 |
+| 🟦 [Precision · 只加模块](inside/methods/Precision.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679776 | 0.674956 | +0.004820 | 10/12 | **微调** · 较普通微调 −0.000095 |
+| 🟦 [Random · 只加模块](inside/methods/Random.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679775 | 0.674956 | +0.004820 | 10/12 | **微调** · 较普通微调 −0.000095 |
+| 🟦 [Decile · 只加模块](inside/methods/Decile.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679775 | 0.674956 | +0.004819 | 10/12 | **微调** · 较普通微调 −0.000096 |
+| 🟦 [Permute · 只加模块](inside/methods/Permute.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679775 | 0.674956 | +0.004819 | 10/12 | **微调** · 较普通微调 −0.000096 |
+| 🟦 [LeaveOne · 只加模块](inside/methods/LeaveOne.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679775 | 0.674956 | +0.004819 | 10/12 | **微调** · 较普通微调 −0.000096 |
+| 🟦 [Flat · 只加模块](inside/methods/Flat.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679775 | 0.674956 | +0.004819 | 10/12 | **微调** · 较普通微调 −0.000096 |
+| 🟦 [Individual · 只加模块](inside/methods/Individual.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679774 | 0.674956 | +0.004819 | 10/12 | **微调** · 较普通微调 −0.000096 |
+| 🟦 [PathGate80 · 只加模块](inside/methods/PathGate80.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679771 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [PathGate400 · 只加模块](inside/methods/PathGate400.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679771 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [Null0 · 只加模块](inside/methods/Null0.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679771 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [NullFlip · 只加模块](inside/methods/NullFlip.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679771 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [NullFix · 只加模块](inside/methods/NullFix.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679770 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [Always · 只加模块](inside/methods/Always.md#tuning) | ② 扰动编码后，③ 前 | 组内微调 ×6 | 0.679770 | 0.674956 | +0.004815 | 10/12 | **微调** · 较普通微调 −0.000100 |
+| 🟦 [NullPath · 联合训练](inside/methods/NullPath.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.678297 | 0.676393 | +0.001905 | 7/12 | **保留观察** · 3/6 个种子上涨 |
+| 🟦 [原版 · 联合训练对照](inside/follow.md#score) | 原版 | 组内联合 ×6 | 0.676393 | 0.676393 | — | — | **参照** · 同初始化与训练种子 |
+| 🟦 [原版 · 微调起点](methods/t-Base.md) | 原版 | 组内微调 ×6 | 0.674956 | 0.674956 | — | — | **参照** · 微调前的原权重 |
+| 🟨 [GuideShuffle · 引导编号错位](methods/label-GuideShuffle.md) | ① 输入，③ 投影相加 | 标签 ×3 | 0.671044 | 0.670159 | +0.000885 | 6/12 | **负对照** · 对 Guide +0.001087，检验对应关系 |
+| 🟨 [Base · 原版 · 标签实验](methods/label-Base.md) | 原版 | 标签 ×3 | 0.670159 | 0.670159 | — | — | **参照** · 仅匹配标签实验的三种子 |
+| 🟨 [Guide · 引导编号](methods/label-Guide.md) | ① 输入，③ 投影相加 | 标签 ×3 | 0.669957 | 0.670159 | −0.000202 | 7/12 | **暂缓** · 均值未升，对 GuideShuffle -0.001087 |
+| 🟨 [DepthShuffle · 对照测序深度错位](methods/label-DepthShuffle.md) | ① 输入，③ 投影相加 | 标签 ×3 | 0.669457 | 0.670159 | −0.000703 | 6/12 | **负对照** · 对 Depth +0.001236，检验对应关系 |
+| 🟩 [IHNN · 组合超图](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-IHNN.md) | ② 扰动编码后，③ 前 | 扩展 ×3 | 0.668462 | 0.701750 | −0.033289 | 3/12 | **暂缓** · 均值未升，组1 Stat3 +0.004718 |
+| 🟨 [Depth · 对照测序深度](methods/label-Depth.md) | ① 输入，③ 投影相加 | 标签 ×3 | 0.668221 | 0.670159 | −0.001938 | 5/12 | **暂缓** · 均值未升，对 DepthShuffle -0.001236 |
+| 🟦 [Flip · 联合训练](inside/methods/Flip.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.666079 | 0.676393 | −0.010314 | 2/12 | **对照** · 0/6 个种子上涨 |
+| 🟦 [Swap · 联合训练](inside/methods/Swap.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.664810 | 0.676393 | −0.011583 | 2/12 | **暂缓** · 0/6 个种子上涨 |
+| 🟦 [Tie · 联合训练](inside/methods/Tie.md#joint-result) | ② 扰动编码后，③ 前 | 组内联合 ×6 | 0.663427 | 0.676393 | −0.012965 | 1/12 | **对照** · 0/6 个种子上涨 |
+| 🟩 [OptFusion](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/results/incomplete.md) | ② 两路编码后，③ 前 | 扩展 |  |  |  |  | **未评分** · 完成 13/36 |
+
+## 对照与消融
+
+**从第一轮一起训练**　[Flat](inside/methods/Flat.md#joint-result) 在初始三种子下相对原版变化 +0.020193，追加三种子下变化 +0.010466。合并六种子后，原版 **0.676393**，Flat **0.691722**（+0.015330），6/6 个种子和 10/12 个方向上升。在从第一轮联合训练的配置中，合并均分最高的是 Flat（0.691722）。[19 种接法与等权门控、原版](inside/follow.md#score) · [五项指标](inside/follow.md#all)
 
 **分支提供了什么**　Flat 与同参数量的 Null0 相差 +0.003089，与基因权重错位对照 Permute 相差 +0.00092496。Null0 同时去掉参照并把自身特征系数固定为 1。总增量还包含联合训练改变原版参数的影响。[同一权重关闭分支及门控消融](inside/follow.md#mechanism) · [分组权重与参照的实际差异](inside/strengths.md)
 
 **从已训练权重继续微调时，20 项都没有超过同预算普通微调。** 此处种子与联合训练部分不同。微调前的六种子原版为 **0.674956**，原版继续训练为 **0.679870**，单加模块最高的 [Half](inside/methods/Half.md) 为 **0.679826**。相对原版提高 0.004870，相对同预算微调低 0.000044。每项有 30/72 次选中第 0 步，预测与原版相同。[逐次核对主干和分支](inside/paths.md)
 
-**继续使用对应的旧损失时，18 项中有 17 项在加模块后均值上涨。** [ByBatch](inside/methods/ByBatch.md) 总分最高，模块增量 +0.000786。[Always](inside/methods/Always.md) 增量最大，为 +0.001101。固定在旧对照选出的步数时，Always 增量为 +0.000248。[查看选点带来的差异](inside/steps.md)
+**继续使用对应的训练约束时，18 项中有 17 项在加模块后均值上涨。** [ByBatch](inside/methods/ByBatch.md) 总分最高，模块增量 +0.000786。[Always](inside/methods/Always.md) 增量最大，为 +0.001101。固定在旧对照选出的步数时，Always 增量为 +0.000248。[查看选点带来的差异](inside/steps.md)
 
 **门控对照**　[PathGate](inside/methods/PathGate80.md#joint-result) 在联合训练时相对原版提高 +0.012765，相对固定等权只高 +0.000319。减量 A 与 B 的门控和等权顺序相反。[对照实验](inside/volume.md) · [Flat 分种子结果](inside/follow.md#seeds)
-
-### 从已训练权重继续微调
-
-4 个三靶组分别轮换 3 个靶点，每个方向 6 个种子，每折 2,000 个基因。按「只加模块」的未取整分数从高到低排列。**空格表示没有同损失对照**。末列只比较同损失、同起点、同预算是否加模块。[未取整表格](inside/data/ranking.csv)
-
-| 主干模块 | 特征处理或对照 | 旧序 | 只加模块 ↑ | 较普通微调 | 旧损失 | 旧损失＋模块 ↑ | 较旧损失 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Half](inside/methods/Half.md) | 固定强度 0.5 | 16 | 0.679826 | −0.000044 | 0.711296 | 0.711346 | +0.000050 |
-| [NullPath](inside/methods/NullPath.md) | 未校正差分 | 17 | 0.679809 | −0.000062 | 0.710294 | 0.710730 | +0.000435 |
-| [Flip](inside/methods/Flip.md) | 反向差分对照 | 18 | 0.679796 | −0.000075 | 0.710128 | 0.710714 | +0.000586 |
-| [Tie](inside/methods/Tie.md) | 纯搭档对照 | 19 | 0.679796 | −0.000075 | 0.709691 | 0.710281 | +0.000589 |
-| [Swap](inside/methods/Swap.md) | 替换一致性 | 20 | 0.679796 | −0.000075 | 0.709682 | 0.710271 | +0.000589 |
-| [ByBatch](inside/methods/ByBatch.md) | 批次内参照 | 3 | 0.679776 | −0.000094 | 0.714979 | 0.715765 | +0.000786 |
-| [Support](inside/methods/Support.md) | 全局自适应强度 | 10 | 0.679776 | −0.000095 | 0.713935 | 0.714808 | +0.000873 |
-| [Precision](inside/methods/Precision.md) | 搭档精度加权 | 4 | 0.679776 | −0.000095 | 0.714630 | 0.714711 | +0.000081 |
-| [Random](inside/methods/Random.md) | 随机分组对照 | 15 | 0.679775 | −0.000095 | 0.713812 | 0.714722 | +0.000909 |
-| [Decile](inside/methods/Decile.md) | 按表达量分组 | 14 | 0.679775 | −0.000096 | 0.713851 | 0.714684 | +0.000833 |
-| [Permute](inside/methods/Permute.md) | 权重错位对照 | 12 | 0.679775 | −0.000096 | 0.713860 | 0.714804 | +0.000944 |
-| [LeaveOne](inside/methods/LeaveOne.md) | 分组时排除自身 | 13 | 0.679775 | −0.000096 | 0.713859 | 0.714687 | +0.000829 |
-| [Flat](inside/methods/Flat.md) | 统一强度对照 | 11 | 0.679775 | −0.000096 | 0.713885 | 0.714817 | +0.000932 |
-| [Individual](inside/methods/Individual.md) | 逐基因估权 | 5 | 0.679774 | −0.000096 | 0.714548 | 0.714490 | −0.000057 |
-| [PathGate80](inside/methods/PathGate80.md) | 路径门控 · 80 步 | 1 | 0.679771 | −0.000100 |  |  |  |
-| [PathGate400](inside/methods/PathGate400.md) | 路径门控 · 400 步 | 2 | 0.679771 | −0.000100 |  |  |  |
-| [Null0](inside/methods/Null0.md) | 无差分对照 | 7 | 0.679771 | −0.000100 | 0.714215 | 0.714514 | +0.000299 |
-| [NullFlip](inside/methods/NullFlip.md) | 反向对照 | 6 | 0.679771 | −0.000100 | 0.714462 | 0.714768 | +0.000305 |
-| [NullFix](inside/methods/NullFix.md) | 校正差分 | 9 | 0.679770 | −0.000100 | 0.714015 | 0.714361 | +0.000347 |
-| [Always](inside/methods/Always.md) | 固定强度 1 | 8 | 0.679770 | −0.000100 | 0.714056 | 0.715158 | +0.001101 |
-
-[逐项查看原来做什么、现在加在哪一步](inside/mapping.md)。旧序指[原榜前 20 项](https://github.com/myc961/latent-additive-neural-ablations/blob/9e96495e6906b113d3de3482a1909469ef82bc25/README.md#ranking)。PathGate80 和 PathGate400 共用一个网络和同一条训练轨迹，分别在前 80 和 400 步内选点。其余配置均用 40 步。普通微调在三个预算下选中的模型相同。随机、反向和打乱项保留为对照。20 行包含两种门控预算，覆盖 19 种接法或设置。
 
 ## 同一接法换训练种子后表现如何
 
@@ -65,29 +145,13 @@
 
 ![各训练条件下相对各自对照的变化](inside/plots/comparison.png)
 
-<a id="labels"></a>
-
-<a id="retained-inputs"></a>
-
-## 原有的主干改动 · 3 个种子
-
-沿用 42、314、2718 的历史记录。三种子原版与上方六种子原版分开配对，两个打乱项只用于对照。
-
-| 保留配置 | ① 输入 → ③ 线性投影相加 | ATE-Pearson ↑ | 较同三种子原版 |
-| --- | --- | ---: | ---: |
-| [GuideShuffle](methods/label-GuideShuffle.md) | 引导编号打乱对照 | 0.671044 | +0.000885 |
-| [Base](methods/label-Base.md) | 同三种子原版 | 0.670159 | 参照 |
-| [Guide](methods/label-Guide.md) | 引导编号投影，仅训练时输入 | 0.669957 | −0.000202 |
-| [DepthShuffle](methods/label-DepthShuffle.md) | 深度打乱对照 | 0.669457 | −0.000703 |
-| [Depth](methods/label-Depth.md) | 对照深度投影，参与预测 | 0.668221 | −0.001938 |
-
 <a id="backbone"></a>
 
 ## 两路输入如何得到表达预测
 
 **① 对照与扰动输入 → ② 两个 MLP 提取特征 → ③ 逐维相加 → ④ 原 MLP 解码 → ⑤ 扰动后基因表达**
 
-新增分支放在 **② 与 ③ 之间**，只给单靶的扰动向量加一个 32 维的修正向量。G80 和 G400 只提供构造四条路径的思路。旧独立门控的权重和预测都没有进入新模型。[作者原图与本项目公式](inside/design.md) · [前向代码](inside/code/inside.py) · [关闭分支与梯度核验](inside/protocol.md#checks) · [用 2,142 份选中权重核对原解码器](inside/paths.md)
+前 20 项改造的新增分支放在 **② 与 ③ 之间**，只给单靶的扰动向量加一个 32 维的修正向量。G80 和 G400 只提供构造四条路径的思路。旧独立门控的权重和预测都没有进入新模型。[作者原图与本项目公式](inside/design.md) · [前向代码](inside/code/inside.py) · [关闭分支与梯度核验](inside/protocol.md#checks) · [用 2,142 份选中权重核对原解码器](inside/paths.md)
 
 ![同一原版双编码和解码链上的内部残差](inside/plots/architecture.png)
 
