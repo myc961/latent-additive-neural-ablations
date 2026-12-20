@@ -1,5 +1,37 @@
 # LatentAdditive · GSE90063 单靶零测
 
+<a id="byloss"></a>
+
+## 同批次约束 · GSE90063 零测
+
+[完整三指标](byloss/README.md) · [逐靶结果与曲线](byloss/plots/README.md) · [37 页损失曲线](byloss/curves.pdf) · [Excel](byloss/scores.xlsx) · [方法与复算](byloss/protocol.md) · [此前 29 个配置](byloss/earlier/README.md) · [历史 ATE-Pearson 排名](#ranking)
+
+**小样本方向三项均值最好的组合是 A1＋约束。** 按三靶条件训练细胞少于 50 个筛选，第 2、3、4 组各有 35、30、29 个，合计 9 个还原方向。全部 12 个方向也计入第 1 组的 157 个三靶训练细胞。每个方向等权汇总 6 个种子。
+
+① 对照与扰动输入 → ② 双路编码 → ③ 潜空间相加 → ④ 原 MLP 解码 → ⑤ 表达预测。⑥ 为训练损失。蓝色标记本轮加约束的配置。点击方法名查看接入位置及配对结果。
+
+按小样本 **Cosine logFC ↑** 排序。差值以同一范围内未微调的原版为参照。最后一列把约束与同一起点、同预算的普通微调单独比较。
+
+| 方法或对照 | 改动位置 | 小样本 9 方向 | 较原版 | 全部 12 方向 | 较原版 | 小样本取舍与依据 |
+|---|---|---:|---:|---:|---:|---|
+| 🟦 [A1＋约束](byloss/methods/A1.md) | ②→③、⑥ | 0.730252 | +0.012498 | 0.729074 | +0.015573 | 较普通微调 +0.005839，8/9 方向提高 |
+| 🟦 [A1-2＋约束](byloss/methods/A1-2.md) | ②→③、⑥ | 0.729930 | +0.012176 | 0.729198 | +0.015697 | 较普通微调 +0.005743，8/9 方向提高 |
+| 🟦 [原版＋约束](byloss/methods/Base.md) | ⑥ | 0.729180 | +0.011427 | 0.727772 | +0.014271 | 较普通微调 +0.011175，8/9 方向提高 |
+| [A1 普通微调](byloss/methods/A1.md) | ②→③、普通微调 | 0.724413 | +0.006660 | 0.718120 | +0.004619 | 同预算对照 |
+| [A1-2 普通微调](byloss/methods/A1-2.md) | ②→③、普通微调 | 0.724187 | +0.006434 | 0.718757 | +0.005257 | 同预算对照 |
+| [A1 起点](byloss/methods/A1.md) | ②→③ | 0.723863 | +0.006110 | 0.717660 | +0.004159 | 编码改造起点 |
+| [A1-2 起点](byloss/methods/A1-2.md) | ②→③ | 0.723575 | +0.005822 | 0.718268 | +0.004767 | 编码改造起点 |
+| [原版 普通微调](byloss/methods/Base.md) | 普通微调 | 0.718005 | +0.000252 | 0.713745 | +0.000244 | 同预算对照 |
+| [原版 LatentAdditive](byloss/methods/Base.md) | 原版 | 0.717754 | 参照 | 0.713501 | 参照 | 未微调参照 |
+
+**约束贡献了大部分增益。** 在小样本方向，原版加约束比原版普通微调提高 0.011175。固定同一约束，A1 编码改造额外提高 0.001071。三个起点加约束后，第 2 组 [Nfkb1](byloss/plots/p2-Nfkb1.md) 的余弦都下降。第 1 组平均增益更大，现有结果支持小样本组受益，尚不能证明它对小样本更有效。
+
+[![各方向和捕获批次的约束收益与编码器增量](byloss/plots/directions.png)](byloss/plots/README.md)
+
+本轮只沿用 [ByBatch 的损失项](byloss/protocol.md)，没有叠加旧版的批次参照层。下面保留历史 **ATE-Pearson** 表，指标和部分种子不同。[同种子复算与历史组合](byloss/history.md)
+
+---
+
 [合并评分与取舍](#ranking) · [Wukong](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-Wukong.md) · [MLoRE](https://github.com/myc961/latent-additive-neural-ablations/blob/45e69c1efba5d780c9c97c76a26473b342e7b6a6/methods/x-MLoRE.md) · [前 20 项改造](inside/mapping.md) · [联合训练](inside/follow.md#score) · [完整指标](inside/metrics.md) · [预测与损失曲线](inside/plots.md) · [原版流程图](#backbone) · [复算](inside/reproduce.md)
 
 <a id="labels"></a>
